@@ -99,7 +99,7 @@ export const Overview: React.FC<OverviewProps> = ({
               </button>
               <a
                 id="hero-download-brochure"
-                href="/assets/aistudio/MM_BioATLAS_Brochure_553a17f8.pdf"
+                href="/assets/aistudio/MM_BioATLAS_Brochure_547003b6.pdf"
                 download="MM_BioATLAS_Brochure.pdf"
                 className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-blue-50/70 text-[#0b3b70] border border-blue-200 hover:border-[#0b3b70]/40 font-semibold text-sm transition shadow-xs active:scale-95"
               >
