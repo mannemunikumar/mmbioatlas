@@ -327,51 +327,62 @@ export const AboutMission: React.FC<AboutMissionProps> = ({
             <div
               key={act.id}
               onClick={() => setActiveActivity(act)}
-              className="p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between space-y-4 group"
+              className="rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
             >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-100 group-hover:scale-105 transition">
-                    {getActivityIcon(act.iconName)}
-                  </div>
-                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-                    {act.categoryLabel}
-                  </span>
+              <div>
+                <div className="aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-slate-900 via-[#0b3b70] to-slate-800 border-b border-slate-200 relative">
+                  <img
+                    src={act.image}
+                    alt={act.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
                 </div>
 
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0b3b70] transition">
-                    {act.title}
-                  </h3>
-                  <div className="text-xs font-medium text-sky-700 mt-0.5">
-                    {act.tagline}
+                <div className="p-6 sm:p-7 space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="p-2 rounded-lg bg-blue-50 border border-blue-100">
+                      {getActivityIcon(act.iconName)}
+                    </div>
+                    <span className="text-xs font-semibold text-[#0b3b70]">
+                      {act.categoryLabel}
+                    </span>
                   </div>
-                </div>
 
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                  {act.description}
-                </p>
-
-                <div className="space-y-1.5 pt-2">
-                  <div className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
-                    Core Protocols &amp; Focus:
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#0b3b70] transition">
+                      {act.title}
+                    </h3>
+                    <div className="text-xs font-medium text-sky-700 mt-0.5">
+                      {act.tagline}
+                    </div>
                   </div>
-                  <ul className="space-y-1 text-xs text-slate-600">
-                    {act.highlights.slice(0, 3).map((item, hIdx) => (
-                      <li key={hIdx} className="flex items-start gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+
+                  <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                    {act.description}
+                  </p>
+
+                  <div className="space-y-1.5 pt-2">
+                    <div className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                      Core Protocols &amp; Focus:
+                    </div>
+                    <ul className="space-y-1 text-xs text-slate-600">
+                      {act.highlights.slice(0, 3).map((item, hIdx) => (
+                        <li key={hIdx} className="flex items-start gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+              <div className="px-6 sm:px-7 py-4 border-t border-slate-100 flex items-center justify-between text-xs bg-slate-50/50">
                 <span className="text-[11px] font-semibold text-slate-500">
                   {act.impactMetric}
                 </span>
-                <span className="text-blue-700 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition">
+                <span className="text-blue-700 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition shrink-0">
                   <span>Learn more</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </span>

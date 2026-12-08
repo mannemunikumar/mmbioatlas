@@ -45,7 +45,7 @@
  * ============================================================================
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   X, 
   Send, 
@@ -95,6 +95,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   onClose
 }) => {
   const [category, setCategory] = useState<string>(initialServiceCategory);
+
+  useEffect(() => {
+    if (initialServiceCategory) {
+      setCategory(initialServiceCategory);
+    }
+  }, [initialServiceCategory]);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [institution, setInstitution] = useState('');
@@ -405,6 +411,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:border-cyan-500 focus:outline-none"
               >
                 <option value="cro">Contract Research Organization (CRO) &amp; Molecular Simulations</option>
+                <option value="pharmacophore">Pharmacophore Modelling &amp; Virtual Screening</option>
+                <option value="admet">ADMET Analysis &amp; Pharmacokinetic Profiling</option>
+                <option value="3d-qsar">3D-QSAR Modeling (CoMFA / CoMSIA)</option>
+                <option value="qsar">QSAR Modeling (2D &amp; Machine Learning)</option>
+                <option value="insilico-trials">In Silico Clinical Trials &amp; PBPK/PD Modeling</option>
+                <option value="dft">DFT Analysis (Density Functional Theory)</option>
                 <option value="writing">Academic &amp; Scientific Manuscript Writing / Thesis</option>
                 <option value="statistics">Statistical &amp; Survey Data Analysis</option>
                 <option value="training-1m">1-Month Training Program (Fundamentals)</option>

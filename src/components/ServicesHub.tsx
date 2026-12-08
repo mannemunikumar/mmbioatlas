@@ -14,7 +14,13 @@ import {
   Layers,
   ChevronRight,
   Send,
-  HelpCircle
+  HelpCircle,
+  Target,
+  Activity,
+  Box,
+  TrendingUp,
+  Stethoscope,
+  Atom
 } from 'lucide-react';
 import { AtlasView } from '../types';
 import { HeroScientificPlate } from './DynamicScientificFigures';
@@ -33,6 +39,7 @@ export const ServicesHub: React.FC<ServicesHubProps> = ({
   const categories = [
     { id: 'all', label: 'All Services' },
     { id: 'cro', label: 'CRO & Drug Discovery' },
+    { id: 'cadd', label: 'CADD, QSAR & DFT' },
     { id: 'genomics', label: 'NGS & Genomics' },
     { id: 'writing', label: 'Academic Writing' },
     { id: 'statistics', label: 'Biostatistics' },
@@ -82,7 +89,7 @@ export const ServicesHub: React.FC<ServicesHubProps> = ({
       id: 'serv-academic-writing',
       category: 'writing',
       title: 'Scholarly Manuscript Development & Thesis Advisory',
-      tagline: 'Publishing support for Q1/Q2 indexed journals, dissertations, and peer-review rebuttals',
+      tagline: 'Publishing support for peer-reviewed indexed journals, dissertations, and peer-review rebuttals',
       description:
         'Professional scientific communication assisting faculties, doctoral candidates, and clinicians. Transform raw laboratory data and computational findings into high-impact manuscripts with strict plagiarism and ICMJE compliance.',
       targetView: 'academic-writing' as AtlasView,
@@ -153,6 +160,127 @@ export const ServicesHub: React.FC<ServicesHubProps> = ({
       ],
       sop: '100% intellectual property (IP) assignment to the client',
       ctaLabel: 'Learn More in R&D Division',
+      consultationKey: 'cro',
+    },
+    {
+      id: 'serv-pharmacophore',
+      category: 'cadd',
+      title: 'Pharmacophore Modelling',
+      tagline: 'Structure-based and ligand-based 3D pharmacophore hypothesis generation & virtual screening',
+      description:
+        'Mapping essential steric and electronic pharmacophoric features required for biological recognition. We build validated 3D pharmacophore models from active ligand series or co-crystallized protein-ligand complexes to screen large chemical libraries.',
+      targetView: 'cro-services' as AtlasView,
+      icon: <Target className="w-6 h-6 text-indigo-600" />,
+      turnaround: '1 - 2 Weeks',
+      deliverables: [
+        '3D pharmacophore hypothesis maps (HBD, HBA, hydrophobic, aromatic, ionizable features)',
+        'Receiver Operating Characteristic (ROC), AUC, and Guner-Henry (GH) enrichment validation',
+        'Virtual database hit retrieval across ZINC, ChEMBL, or proprietary compound libraries',
+        'High-resolution 3D ligand alignment graphics and inter-feature distance matrices',
+      ],
+      sop: 'Validated with decoy benchmarking using Phase, LigandScout, and PharmaGist protocols',
+      ctaLabel: 'Explore CADD Workbench',
+      consultationKey: 'pharmacophore',
+    },
+    {
+      id: 'serv-admet',
+      category: 'cadd',
+      title: 'ADMET Analysis',
+      tagline: 'Comprehensive pharmacokinetic, drug-likeness, bioavailability & toxicity profiling',
+      description:
+        'Early-stage preclinical filtering to eliminate high-attrition candidates before wet-lab synthesis. Full evaluation of Absorption, Distribution, Metabolism, Excretion, and Toxicity endpoints across small-molecule libraries.',
+      targetView: 'cro-services' as AtlasView,
+      icon: <Activity className="w-6 h-6 text-rose-600" />,
+      turnaround: '3 - 7 Days',
+      deliverables: [
+        'Lipinski, Veber, Ghose, Egan, and PAINS medicinal chemistry screening tables',
+        'GI absorption, Caco-2 permeability, BBB penetration, and Boiled-Egg / bioavailability radars',
+        'CYP450 (1A2, 2C9, 2C19, 2D6, 3A4) inhibition and P-glycoprotein substrate profiling',
+        'hERG cardiotoxicity, AMES mutagenicity, hepatotoxicity, and LD50 safety assessments',
+      ],
+      sop: 'Multi-engine consensus reporting across SwissADME, ADMETlab, pkCSM, and QikProp',
+      ctaLabel: 'Launch Screening Workbench',
+      consultationKey: 'admet',
+    },
+    {
+      id: 'serv-3d-qsar',
+      category: 'cadd',
+      title: '3D-QSAR Modeling',
+      tagline: 'CoMFA, CoMSIA & field-based 3D contour mapping for rational lead optimization',
+      description:
+        'Spatial structure-activity modeling correlating three-dimensional molecular interaction fields with experimental bioactivity (IC50, Ki, EC50). Generates visual steric, electrostatic, hydrophobic, and H-bond contour maps to guide medicinal chemistry substitutions.',
+      targetView: 'cro-services' as AtlasView,
+      icon: <Box className="w-6 h-6 text-cyan-600" />,
+      turnaround: '2 - 3 Weeks',
+      deliverables: [
+        'CoMFA, CoMSIA, or atom-based 3D-QSAR models with docked or template-aligned training sets',
+        'Leave-one-out cross-validation (q²), non-cross-validated r², and external test-set r²pred',
+        'Color-coded 3D steric, electrostatic, hydrophobic, and H-bond contour visualization maps',
+        'Designed novel analogue recommendations with predicted pIC50 / pKi activity gains',
+      ],
+      sop: 'Strict training/test stratification with PLS component optimization and Y-scrambling',
+      ctaLabel: 'Explore Structural Modeling',
+      consultationKey: '3d-qsar',
+    },
+    {
+      id: 'serv-qsar',
+      category: 'cadd',
+      title: 'QSAR Modeling (2D & Machine Learning)',
+      tagline: 'Descriptor-driven quantitative structure-activity & toxicity prediction models',
+      description:
+        'Statistical and machine-learning QSAR workflows linking 2D physicochemical, topological, and fingerprint descriptors to target potency or toxicity endpoints, engineered for reproducible academic publishing and regulatory submissions.',
+      targetView: 'cro-services' as AtlasView,
+      icon: <TrendingUp className="w-6 h-6 text-blue-700" />,
+      turnaround: '1 - 2 Weeks',
+      deliverables: [
+        'Curated molecular descriptor matrices (PaDEL, Mordred, RDKit) with feature selection',
+        'Validated MLR, PLS, Random Forest, SVM, and XGBoost predictive activity models',
+        'Applicability domain verification (Williams leverage plots) and Y-randomization tests',
+        'OECD QSAR validation summary with external test metrics (RMSE, MAE, Q²F1/F2)',
+      ],
+      sop: 'Compliant with OECD Principles for QSAR Model Validation and reproducible Python/R scripts',
+      ctaLabel: 'Launch Predictive Workbench',
+      consultationKey: 'qsar',
+    },
+    {
+      id: 'serv-insilico-trials',
+      category: 'cadd',
+      title: 'In Silico Clinical Trials',
+      tagline: 'Virtual patient population modeling, PBPK/PD simulations & dose-response optimization',
+      description:
+        'Computational simulation of therapeutic interventions across stratified virtual patient cohorts to optimize dosing regimens, predict inter-individual pharmacokinetic variability, and de-risk clinical trial protocols prior to enrollment.',
+      targetView: 'statistics' as AtlasView,
+      icon: <Stethoscope className="w-6 h-6 text-emerald-700" />,
+      turnaround: '3 - 5 Weeks',
+      deliverables: [
+        'Physiologically Based Pharmacokinetic (PBPK) and PK/PD concentration-time profiles',
+        'Virtual patient cohort generation incorporating age, organ function, and genetic covariates',
+        'Simulated dose-escalation, drug-drug interaction (DDI), and therapeutic window analyses',
+        'Clinical protocol power optimization and responder subgroup stratification reports',
+      ],
+      sop: 'Aligned with FDA/EMA model-informed drug development (MIDD) and ASME V&V 40 principles',
+      ctaLabel: 'Open Modeling Workbench',
+      consultationKey: 'insilico-trials',
+    },
+    {
+      id: 'serv-dft',
+      category: 'cadd',
+      title: 'DFT Analysis (Density Functional Theory)',
+      tagline: 'Quantum chemical geometry optimization, HOMO–LUMO orbitals & MEP surface mapping',
+      description:
+        'First-principles quantum mechanical calculations characterizing molecular stability, electronic reactivity, charge distribution, and non-covalent interaction energies for drug candidates, metal complexes, and bioactive phytochemicals.',
+      targetView: 'cro-services' as AtlasView,
+      icon: <Atom className="w-6 h-6 text-violet-600" />,
+      turnaround: '1 - 3 Weeks',
+      deliverables: [
+        'Full ground-state geometry optimization and vibrational frequency verification (no imaginary modes)',
+        'Frontier Molecular Orbital analysis (HOMO, LUMO, ΔE gap, hardness η, electrophilicity ω)',
+        'Molecular Electrostatic Potential (MEP) 3D surfaces and Mulliken / NBO atomic charge maps',
+        'Global reactivity descriptors, dipole moments, and publication-ready orbital figures',
+      ],
+      sop: 'Executed at B3LYP / ωB97X-D levels with 6-311++G(d,p) or def2-TZVP basis sets (Gaussian / ORCA)',
+      ctaLabel: 'Explore Computational Suite',
+      consultationKey: 'dft',
     },
   ];
 
@@ -197,7 +325,7 @@ export const ServicesHub: React.FC<ServicesHubProps> = ({
                 }}
                 className="flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm border border-white/20 transition"
               >
-                <span>Explore All 6 Core Divisions</span>
+                <span>Explore All {services.length} Scientific Services</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -345,7 +473,7 @@ export const ServicesHub: React.FC<ServicesHubProps> = ({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <button
-                  onClick={() => onOpenConsultation(service.category)}
+                  onClick={() => onOpenConsultation(('consultationKey' in service && service.consultationKey) ? service.consultationKey : service.category)}
                   className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
                 >
                   Request Quote

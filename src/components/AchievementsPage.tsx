@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import {
   ACHIEVEMENTS_LIST,
-  INSTITUTIONAL_MILESTONES,
   AchievementCategory,
 } from '../data/achievementsData';
 import { LEADERSHIP_CONTACT, CO_FOUNDER_CONTACT } from '../data/organizationData';
@@ -209,45 +208,6 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
                 </button>
               </div>
             </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. INSTITUTIONAL GROWTH & MILESTONES TIMELINE */}
-      <section className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 space-y-6">
-        <div className="space-y-1 pb-4 border-b border-slate-200">
-          <div className="text-xs font-semibold text-teal-700 tracking-wide">
-            Institutional Progression
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-            Evolution of M &amp; M BioATLAS
-          </h2>
-          <p className="text-sm text-slate-600">
-            Key phases establishing our scientific infrastructure, editorial rigor, and training ecosystem.
-          </p>
-        </div>
-
-        <div className="divide-y divide-slate-200">
-          {INSTITUTIONAL_MILESTONES.map((milestone) => (
-            <div
-              key={milestone.id}
-              className="py-5 first:pt-2 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start"
-            >
-              <div className="md:col-span-3 space-y-0.5">
-                <div className="font-mono tabular-nums text-xs font-bold text-[#0b3b70]">
-                  {milestone.phase}
-                </div>
-                <div className="text-xs text-slate-500">{milestone.category}</div>
-              </div>
-              <div className="md:col-span-9 space-y-1">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                  {milestone.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {milestone.description}
-                </p>
-              </div>
-            </div>
           ))}
         </div>
       </section>

@@ -1,3 +1,12 @@
+import orgCroDiscoveryImg from '../assets/images/org_cro_discovery_1796748438404.jpg';
+import orgNgsOmicsImg from '../assets/images/single_cell_spatial_omics_1796742210620.jpg';
+import orgAcademicWritingImg from '../assets/images/academic_publications_impact_1796742211336.jpg';
+import orgBiostatisticsImg from '../assets/images/org_biostatistics_modeling_1796748438959.jpg';
+import orgTrainingAcademyImg from '../assets/images/org_bioinformatics_academy_1796748443283.jpg';
+import orgAcademicAlliancesImg from '../assets/images/grant_mou_collaboration_1796742212732.jpg';
+import orgCsrOpenScienceImg from '../assets/images/org_csr_open_science_1796748439435.jpg';
+import orgQualityGlpImg from '../assets/images/org_quality_glp_governance_1796748443365.jpg';
+
 export interface MissionPillar {
   title: string;
   description: string;
@@ -23,6 +32,8 @@ export interface OrganizationActivity {
   highlights: string[];
   impactMetric: string;
   iconName: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const ORGANIZATION_VISION = {
@@ -132,6 +143,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: 'Over 150,000+ compounds screened across 45 novel therapeutic targets',
     iconName: 'Cpu',
+    image: orgCroDiscoveryImg,
+    imageAlt: 'Computational drug discovery workstation displaying multi-target 3D protein-ligand docking poses and pharmacophore surfaces',
   },
   {
     id: 'activity-ngs-genomics',
@@ -149,6 +162,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: 'Over 1,200+ raw sequencing runs analyzed with 99.8% QC alignment',
     iconName: 'Dna',
+    image: orgNgsOmicsImg,
+    imageAlt: 'Next-generation sequencing and multi-omics clustering plots with single-cell transcriptomic pathway analysis',
   },
   {
     id: 'activity-academic-writing',
@@ -159,13 +174,15 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     description:
       'Professional scientific writing support assisting researchers with manuscript drafting, thesis structuring, and journal peer-review rebuttals.',
     highlights: [
-      'Original research manuscript drafting targeting Q1/Q2 indexed journals',
+      'Original research manuscript drafting targeting peer-reviewed indexed journals',
       'Master’s and Ph.D. dissertation synthesis with complete chapter structuring',
       'Systematic reviews and meta-analyses following PRISMA 2020 guidelines',
       'Journal peer-review rebuttal formulation and reviewer response matrices',
     ],
     impactMetric: 'Co-authored & supported papers in top journals (IF 3.5 to 14.2)',
     iconName: 'BookOpen',
+    image: orgAcademicWritingImg,
+    imageAlt: 'Peer-reviewed scientific manuscripts, journal publication proofs, and structured dissertation drafting workspace',
   },
   {
     id: 'activity-biostatistics',
@@ -183,6 +200,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: 'Over 300+ experimental and clinical datasets modeled',
     iconName: 'BarChart3',
+    image: orgBiostatisticsImg,
+    imageAlt: 'Biostatistics workstation showing Kaplan-Meier survival curves, ANOVA distribution plots, and multivariate regression matrices',
   },
   {
     id: 'activity-training-academy',
@@ -200,6 +219,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: '1,200+ alumni now placed in premier research institutes and biotech firms',
     iconName: 'GraduationCap',
+    image: orgTrainingAcademyImg,
+    imageAlt: 'Bioinformatics fellowship mentor guiding postgraduate scholars at dual-monitor Linux workstations displaying protein models',
   },
   {
     id: 'activity-academic-alliances',
@@ -217,6 +238,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: 'Active collaborations with 28+ higher education institutions',
     iconName: 'Users',
+    image: orgAcademicAlliancesImg,
+    imageAlt: 'Academic leaders and research partners reviewing institutional Memorandum of Understanding documents and grant consortia proposals',
   },
   {
     id: 'activity-csr-community',
@@ -234,6 +257,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: 'Over 2,500+ participants in free educational workshops and webinars',
     iconName: 'Sparkles',
+    image: orgCsrOpenScienceImg,
+    imageAlt: 'Inclusive Women in STEM and open-science bioinformatics community workshop with students collaborating on laptops',
   },
   {
     id: 'activity-quality-compliance',
@@ -251,6 +276,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: '100% client data confidentiality track record with zero IP disputes',
     iconName: 'ShieldCheck',
+    image: orgQualityGlpImg,
+    imageAlt: 'Two bioinformaticians conducting dual-analyst GLP quality assurance audits beside secure HPC server racks',
   },
 ];
 

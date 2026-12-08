@@ -62,9 +62,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const serviceSubItems: { id: AtlasView; label: string; sub: string; icon: React.ReactNode }[] = [
-    { id: 'services', label: 'All Services Directory', sub: 'Comprehensive overview of 6 scientific divisions', icon: <LayoutGrid className="w-3.5 h-3.5 text-blue-600" /> },
-    { id: 'cro-services', label: 'CRO & Simulations', sub: 'Molecular docking, GROMACS MD, & NGS pipelines', icon: <Cpu className="w-3.5 h-3.5 text-cyan-600" /> },
-    { id: 'academic-writing', label: 'Academic Writing', sub: 'Q1 manuscripts, dissertations, & PRISMA reviews', icon: <BookOpen className="w-3.5 h-3.5 text-sky-600" /> },
+    { id: 'services', label: 'All Services Directory', sub: 'Comprehensive directory of all 12 scientific services', icon: <LayoutGrid className="w-3.5 h-3.5 text-blue-600" /> },
+    { id: 'cro-services', label: 'CRO & Simulations', sub: 'Docking, GROMACS MD, QSAR, ADMET, DFT & NGS', icon: <Cpu className="w-3.5 h-3.5 text-cyan-600" /> },
+    { id: 'academic-writing', label: 'Academic Writing', sub: 'Peer-reviewed manuscripts, dissertations, & PRISMA reviews', icon: <BookOpen className="w-3.5 h-3.5 text-sky-600" /> },
     { id: 'statistics', label: 'Biostatistics', sub: 'G*Power sample size, ANOVA, & survival analysis', icon: <BarChart3 className="w-3.5 h-3.5 text-amber-600" /> },
   ];
 
