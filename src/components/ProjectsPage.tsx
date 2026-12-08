@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { PROJECTS_LIST, ProjectItem } from '../data/projectsData';
 import { AtlasView } from '../types';
-import molecularDockingImg from '../assets/images/molecular_docking_3d_1796738001844.jpg';
+import projectsPortfolioHeroImg from '../assets/images/projects_portfolio_hero_1796750936131.jpg';
 
 interface ProjectsPageProps {
   onSelectView: (view: AtlasView) => void;
@@ -92,8 +92,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             <figure className="h-full min-h-[240px] rounded-2xl overflow-hidden border border-sky-400/25 bg-slate-950 shadow-xl flex flex-col">
               <div className="flex-1 overflow-hidden bg-slate-950">
                 <img
-                  src={molecularDockingImg}
-                  alt="3D structural visualization of a protein-ligand molecular docking complex in an active binding site"
+                  src={projectsPortfolioHeroImg}
+                  alt="Biotechnology contract research deliverables desk featuring pharmacophore screening rankings, phylogenetic cluster maps, and technical report dossiers"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />

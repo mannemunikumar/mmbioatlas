@@ -16,7 +16,7 @@ import {
   Terminal,
   Send
 } from 'lucide-react';
-import trainingCohortImg from '../assets/images/indian_training_mentorship_1796738670836.jpg';
+import trainingLinuxAcademyImg from '../assets/images/training_linux_academy_1796750938073.jpg';
 
 interface TrainingProgramsProps {
   onOpenEnrollment?: (program: string) => void;
@@ -60,8 +60,8 @@ export const TrainingPrograms: React.FC<TrainingProgramsProps> = ({ onOpenEnroll
             <figure className="h-full min-h-[240px] rounded-xl overflow-hidden border border-slate-200 bg-slate-900 flex flex-col">
               <div className="flex-1 overflow-hidden bg-slate-900">
                 <img
-                  src={trainingCohortImg}
-                  alt="Bioinformatics mentor guiding scholars through phylogenetic trees and RNA-Seq analysis on Linux workstations"
+                  src={trainingLinuxAcademyImg}
+                  alt="Bioinformatics cloud-computing training academy laboratory with dual-monitor Linux workstations displaying phylogenetic trees and protein viewers"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />

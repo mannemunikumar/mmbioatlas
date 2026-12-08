@@ -16,9 +16,7 @@ import {
   Sparkles,
   ArrowRight
 } from 'lucide-react';
-import molecularDockingImg from '../assets/images/molecular_docking_3d_1796738001844.jpg';
-import molecularDynamicsImg from '../assets/images/molecular_dynamics_md_1796738670883.jpg';
-import ngsAnalysisImg from '../assets/images/ngs_genomics_analysis_1796738672302.jpg';
+import { ScientificVisual } from './ScientificVisuals';
 
 interface CroServicesProps {
   onOpenConsultation?: (service: string) => void;
@@ -84,23 +82,15 @@ export const CroServices: React.FC<CroServicesProps> = ({ onOpenConsultation, on
           <div className="lg:col-span-5">
             <figure className="h-full min-h-[240px] rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950 flex flex-col">
               <div className="flex-1 overflow-hidden bg-slate-950">
-                <img
-                  src={
+                <ScientificVisual
+                  variant={
                     activeTab === 'docking'
-                      ? molecularDockingImg
+                      ? 'cro-docking'
                       : activeTab === 'md'
-                        ? molecularDynamicsImg
-                        : ngsAnalysisImg
+                        ? 'cro-md'
+                        : 'cro-ngs'
                   }
-                  alt={
-                    activeTab === 'docking'
-                      ? '3D protein-ligand molecular docking active binding site visualization'
-                      : activeTab === 'md'
-                        ? 'Explicit-solvent atomistic Molecular Dynamics simulation water box'
-                        : 'Next-Generation Sequencing read alignment and RNA-Seq expression heatmap'
-                  }
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full"
                 />
               </div>
               <figcaption className="px-4 py-2.5 bg-slate-950/95 border-t border-slate-800 text-xs text-slate-300 flex items-center justify-between gap-2">

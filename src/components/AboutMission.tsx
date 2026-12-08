@@ -34,7 +34,8 @@ import {
   CO_FOUNDER_CONTACT
 } from '../data/organizationData';
 import { AtlasView } from '../types';
-import researchLabImg from '../assets/images/bioinformatics_research_lab_1796737899137.jpg';
+import { ScientificVisual, ScientificVisualVariant } from './ScientificVisuals';
+import aboutInstituteHubImg from '../assets/images/about_institute_hub_1796750937341.jpg';
 
 interface AboutMissionProps {
   onSelectView: (view: AtlasView, detailId?: string) => void;
@@ -130,8 +131,8 @@ export const AboutMission: React.FC<AboutMissionProps> = ({
               <figure className="h-full min-h-[260px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm flex flex-col">
                 <div className="flex-1 overflow-hidden bg-slate-900">
                   <img
-                    src={researchLabImg}
-                    alt="M & M BioATLAS computational research team reviewing protein structures and genomic models"
+                    src={aboutInstituteHubImg}
+                    alt="Sunlit architectural atrium and computational biology laboratory suites at the M & M BioATLAS research institute"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -264,15 +265,25 @@ export const AboutMission: React.FC<AboutMissionProps> = ({
           {CORE_VALUES.map((val) => (
             <div
               key={val.letter}
-              className="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80 hover:border-blue-400 hover:shadow-xs transition space-y-3 flex flex-col justify-between"
+              className="rounded-2xl bg-slate-50/90 border border-slate-200/80 hover:border-blue-400 hover:shadow-md transition overflow-hidden flex flex-col group"
             >
-              <div>
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${val.color} text-white font-extrabold text-lg flex items-center justify-center shadow-xs mb-3`}>
-                  {val.letter}
+              <div className="aspect-[2/1] w-full overflow-hidden border-b border-slate-200 bg-slate-50">
+                <ScientificVisual
+                  variant={`about-prism-${val.letter}` as ScientificVisualVariant}
+                  className="w-full h-full transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="p-4 sm:p-5 space-y-2.5 flex-1">
+                <div className="flex items-center gap-2.5">
+                  <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${val.color} text-white font-extrabold text-sm flex items-center justify-center shadow-xs shrink-0`}>
+                    {val.letter}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-base font-bold text-slate-900 leading-tight">{val.title}</div>
+                    <div className="text-xs font-medium text-blue-700 leading-tight mt-0.5">{val.subtitle}</div>
+                  </div>
                 </div>
-                <div className="text-base font-bold text-slate-900">{val.title}</div>
-                <div className="text-xs font-medium text-blue-700">{val.subtitle}</div>
-                <p className="text-xs text-slate-600 leading-relaxed mt-2 font-normal">
+                <p className="text-xs text-slate-600 leading-relaxed font-normal">
                   {val.description}
                 </p>
               </div>
@@ -330,12 +341,10 @@ export const AboutMission: React.FC<AboutMissionProps> = ({
               className="rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
             >
               <div>
-                <div className="aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-slate-900 via-[#0b3b70] to-slate-800 border-b border-slate-200 relative">
-                  <img
-                    src={act.image}
-                    alt={act.imageAlt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                <div className="aspect-[8/3] w-full overflow-hidden bg-slate-950 border-b border-slate-200 relative">
+                  <ScientificVisual
+                    variant={`about-activity-${act.category}` as ScientificVisualVariant}
+                    className="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
 

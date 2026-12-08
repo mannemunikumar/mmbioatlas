@@ -12,7 +12,7 @@ import {
 import { CO_FOUNDER_CONTACT } from '../data/organizationData';
 import { getMailtoUrl, getGmailWebComposeUrl, getWhatsAppUrl, InquiryPayload } from '../utils/inquiryEmail';
 import { AtlasView } from '../types';
-import trainingMentorshipImg from '../assets/images/indian_training_mentorship_1796738670836.jpg';
+import careersResearchTeamImg from '../assets/images/careers_research_team_1796750936526.jpg';
 
 interface CareersPageProps {
   onSelectView: (view: AtlasView) => void;
@@ -125,8 +125,8 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onSelectView }) => {
             <figure className="h-full min-h-[240px] rounded-2xl overflow-hidden border border-sky-400/25 bg-slate-950 flex flex-col">
               <div className="flex-1 overflow-hidden bg-slate-950">
                 <img
-                  src={trainingMentorshipImg}
-                  alt="Indian bioinformatics researchers and mentors collaborating over computational biology workstations at M & M BioATLAS"
+                  src={careersResearchTeamImg}
+                  alt="Computational biologists collaborating around a glass whiteboard sketched with genomic pathways and molecular docking energies"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />

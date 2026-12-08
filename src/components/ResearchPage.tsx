@@ -11,11 +11,10 @@ import {
 } from 'lucide-react';
 import { RESEARCH_THEMES } from '../data/researchData';
 import { AtlasView } from '../types';
+import { ScientificVisual, ScientificVisualVariant } from './ScientificVisuals';
 import publicationsImpactImg from '../assets/images/academic_publications_impact_1796742211336.jpg';
-import molecularDynamicsImg from '../assets/images/molecular_dynamics_md_1796738670883.jpg';
 import singleCellSpatialImg from '../assets/images/single_cell_spatial_omics_1796742210620.jpg';
 import pathogenAmrImg from '../assets/images/pathogen_amr_genomics_1796742212636.jpg';
-import statModelingImg from '../assets/images/statistical_modeling_visual_1796739250323.jpg';
 import grantCollaborationImg from '../assets/images/grant_mou_collaboration_1796742212732.jpg';
 
 interface ResearchPageProps {
@@ -25,11 +24,18 @@ interface ResearchPageProps {
 
 const THEME_VISUALS: Record<
   string,
-  { src: string; alt: string; caption: string; badge: string; objectPosition?: string }
+  {
+    src?: string;
+    visualVariant?: ScientificVisualVariant;
+    alt: string;
+    caption: string;
+    badge: string;
+    objectPosition?: string;
+  }
 > = {
   'theme-structural-biophysics': {
-    src: molecularDynamicsImg,
-    alt: 'Explicit-solvent atomistic molecular dynamics simulation of a protein-ligand complex in a physiological water box',
+    visualVariant: 'research-biophysics',
+    alt: 'Free energy landscape and allosteric conformational ensemble diagram for molecular dynamics trajectories',
     caption: 'Atomistic Molecular Dynamics & Allosteric Conformational Ensembles',
     badge: 'GROMACS · CHARMM36m',
   },
@@ -47,8 +53,8 @@ const THEME_VISUALS: Record<
     badge: 'CARD · Kraken2 · HUMAnN 3',
   },
   'theme-biostatistics-epidemiology': {
-    src: statModelingImg,
-    alt: 'Kaplan-Meier survival curves, ANOVA distributions, and multivariable biostatistical regression plots',
+    visualVariant: 'research-biostatistics',
+    alt: 'Statistical power curve and multivariable ROC clinical epidemiology validation plot',
     caption: 'Survival Hazard Modeling, Multivariate Inference & Power Validation',
     badge: 'R stats · G*Power 3.1',
   },
@@ -176,12 +182,16 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
           <div className="lg:col-span-8 rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
             <figure className="w-full bg-slate-950 border-b border-slate-200">
               <div className="aspect-[16/9] max-h-[300px] w-full overflow-hidden bg-slate-950">
-                <img
-                  src={activeVisual.src}
-                  alt={activeVisual.alt}
-                  referrerPolicy="no-referrer"
-                  className={`w-full h-full object-cover ${activeVisual.objectPosition || 'object-center'}`}
-                />
+                {activeVisual.src ? (
+                  <img
+                    src={activeVisual.src}
+                    alt={activeVisual.alt}
+                    referrerPolicy="no-referrer"
+                    className={`w-full h-full object-cover ${activeVisual.objectPosition || 'object-center'}`}
+                  />
+                ) : activeVisual.visualVariant ? (
+                  <ScientificVisual variant={activeVisual.visualVariant} className="w-full h-full" />
+                ) : null}
               </div>
               <figcaption className="px-6 py-2.5 bg-slate-950 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-medium text-white">{activeVisual.caption}</span>

@@ -19,7 +19,7 @@ import {
 } from '../data/achievementsData';
 import { LEADERSHIP_CONTACT, CO_FOUNDER_CONTACT } from '../data/organizationData';
 import { AtlasView } from '../types';
-import researchLabImg from '../assets/images/bioinformatics_research_lab_1796737899137.jpg';
+import achievementsAwardsHeroImg from '../assets/images/achievements_awards_hero_1796750943071.jpg';
 
 interface AchievementsPageProps {
   onSelectView: (view: AtlasView) => void;
@@ -101,8 +101,8 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
             <figure className="h-full min-h-[240px] rounded-2xl overflow-hidden border border-sky-400/25 bg-slate-950 flex flex-col">
               <div className="flex-1 overflow-hidden bg-slate-950">
                 <img
-                  src={researchLabImg}
-                  alt="Indian computational biology scientists collaborating on structural biology and genomics analysis at M & M BioATLAS"
+                  src={achievementsAwardsHeroImg}
+                  alt="Scientific recognition gallery displaying peer-reviewed journal reprints, excellence awards, and 3D protein folding milestones"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />

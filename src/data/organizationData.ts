@@ -1,11 +1,14 @@
 import orgCroDiscoveryImg from '../assets/images/org_cro_discovery_1796748438404.jpg';
-import orgNgsOmicsImg from '../assets/images/single_cell_spatial_omics_1796742210620.jpg';
-import orgAcademicWritingImg from '../assets/images/academic_publications_impact_1796742211336.jpg';
+import orgNgsOmicsImg from '../assets/images/org_genomics_sequencing_1796750941961.jpg';
 import orgBiostatisticsImg from '../assets/images/org_biostatistics_modeling_1796748438959.jpg';
 import orgTrainingAcademyImg from '../assets/images/org_bioinformatics_academy_1796748443283.jpg';
-import orgAcademicAlliancesImg from '../assets/images/grant_mou_collaboration_1796742212732.jpg';
 import orgCsrOpenScienceImg from '../assets/images/org_csr_open_science_1796748439435.jpg';
 import orgQualityGlpImg from '../assets/images/org_quality_glp_governance_1796748443365.jpg';
+import prismPrecisionImg from '../assets/images/prism_precision_1796750558295.jpg';
+import prismReproducibilityImg from '../assets/images/prism_reproducibility_1796750558242.jpg';
+import prismIntegrityImg from '../assets/images/prism_integrity_1796750559665.jpg';
+import prismScientificRigorImg from '../assets/images/prism_scientific_rigor_1796750560902.jpg';
+import prismMentorshipImg from '../assets/images/prism_mentorship_1796750559854.jpg';
 
 export interface MissionPillar {
   title: string;
@@ -20,6 +23,8 @@ export interface ValueItem {
   subtitle: string;
   description: string;
   color: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface OrganizationActivity {
@@ -32,7 +37,8 @@ export interface OrganizationActivity {
   highlights: string[];
   impactMetric: string;
   iconName: string;
-  image: string;
+  image?: string;
+  visualVariant?: 'manuscript-dissemination' | 'academic-alliances';
   imageAlt: string;
 }
 
@@ -91,6 +97,8 @@ export const CORE_VALUES: ValueItem[] = [
     description:
       'Uncompromising computational accuracy across molecular docking, simulations, and statistical modeling.',
     color: 'from-blue-600 to-sky-600',
+    image: prismPrecisionImg,
+    imageAlt: 'Atomistic 3D protein binding pocket showing high-precision ligand docking and calibrated electron-density contours',
   },
   {
     letter: 'R',
@@ -99,6 +107,8 @@ export const CORE_VALUES: ValueItem[] = [
     description:
       'Fully documented workflows, parameter files, and verifiable scripts provided for every analysis.',
     color: 'from-teal-600 to-emerald-600',
+    image: prismReproducibilityImg,
+    imageAlt: 'Bioinformatics workstation showing a versioned reproducibility pipeline, simulation logs, and laboratory protocol notebook',
   },
   {
     letter: 'I',
@@ -107,6 +117,8 @@ export const CORE_VALUES: ValueItem[] = [
     description:
       'Strict intellectual property protection under NDAs with unwavering commitment to research ethics.',
     color: 'from-indigo-600 to-blue-700',
+    image: prismIntegrityImg,
+    imageAlt: 'Institutional research ethics and confidentiality portfolio on a clean laboratory desk beside a secure glass-walled server suite',
   },
   {
     letter: 'S',
@@ -115,6 +127,8 @@ export const CORE_VALUES: ValueItem[] = [
     description:
       'Computational methods strictly adhere to internationally recognized benchmarking standards.',
     color: 'from-amber-600 to-orange-600',
+    image: prismScientificRigorImg,
+    imageAlt: 'Computational scientist reviewing convergence benchmark curves, RMSD error-bar plots, and peer-validation checklists',
   },
   {
     letter: 'M',
@@ -123,6 +137,8 @@ export const CORE_VALUES: ValueItem[] = [
     description:
       'Dedicated one-on-one mentorship nurturing practical research competencies for every enrolled scholar.',
     color: 'from-cyan-600 to-teal-700',
+    image: prismMentorshipImg,
+    imageAlt: 'Senior bioinformatics mentor collaborating one-on-one with a researcher examining 3D protein structures and genomic plots',
   },
 ];
 
@@ -163,7 +179,7 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     impactMetric: 'Over 1,200+ raw sequencing runs analyzed with 99.8% QC alignment',
     iconName: 'Dna',
     image: orgNgsOmicsImg,
-    imageAlt: 'Next-generation sequencing and multi-omics clustering plots with single-cell transcriptomic pathway analysis',
+    imageAlt: 'High-throughput next-generation DNA sequencer flow cell beside a calibrated monitor displaying genomic read alignments and volcano plots',
   },
   {
     id: 'activity-academic-writing',
@@ -181,8 +197,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: 'Co-authored & supported papers in top journals (IF 3.5 to 14.2)',
     iconName: 'BookOpen',
-    image: orgAcademicWritingImg,
-    imageAlt: 'Peer-reviewed scientific manuscripts, journal publication proofs, and structured dissertation drafting workspace',
+    visualVariant: 'manuscript-dissemination',
+    imageAlt: 'Peer-reviewed scientific manuscript layout, ICMJE checklist, and indexed dissemination citation schematic',
   },
   {
     id: 'activity-biostatistics',
@@ -238,8 +254,8 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
     ],
     impactMetric: 'Active collaborations with 28+ higher education institutions',
     iconName: 'Users',
-    image: orgAcademicAlliancesImg,
-    imageAlt: 'Academic leaders and research partners reviewing institutional Memorandum of Understanding documents and grant consortia proposals',
+    visualVariant: 'academic-alliances',
+    imageAlt: 'Global academic alliances and institutional MoU consortia network diagram',
   },
   {
     id: 'activity-csr-community',

@@ -13,8 +13,7 @@ import {
   ShieldCheck,
   Send
 } from 'lucide-react';
-import manuscriptWritingImg from '../assets/images/manuscript_writing_editorial_1796739248801.jpg';
-import thesisDissertationImg from '../assets/images/thesis_dissertation_review_1796739249442.jpg';
+import { ScientificVisual } from './ScientificVisuals';
 
 interface AcademicWritingProps {
   onOpenConsultation?: (service: string) => void;
@@ -68,11 +67,9 @@ export const AcademicWriting: React.FC<AcademicWritingProps> = ({ onOpenConsulta
         <div className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl overflow-hidden flex flex-col justify-between group">
           <div>
             <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800">
-              <img
-                src={manuscriptWritingImg}
-                alt="Indian biomedical scientist editing a two-column peer-reviewed scientific manuscript with molecular figures"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              <ScientificVisual
+                variant="writing-manuscript"
+                className="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
             <div className="p-8 space-y-4">
@@ -116,11 +113,9 @@ export const AcademicWriting: React.FC<AcademicWritingProps> = ({ onOpenConsulta
         <div className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl overflow-hidden flex flex-col justify-between group">
           <div>
             <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800">
-              <img
-                src={thesisDissertationImg}
-                alt="Senior academic advisor and PhD researcher reviewing a bound dissertation, PRISMA review diagram, and defense slides"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              <ScientificVisual
+                variant="writing-thesis"
+                className="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
             <div className="p-8 space-y-4">

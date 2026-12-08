@@ -39,6 +39,7 @@ import {
 } from '../data/organizationData';
 import { ACHIEVEMENTS_LIST } from '../data/achievementsData';
 import { HighResAnimatedDna } from './HighResAnimatedDna';
+import { ScientificVisual } from './ScientificVisuals';
 import researchLabImg from '../assets/images/bioinformatics_research_lab_1796737899137.jpg';
 import molecularDockingImg from '../assets/images/molecular_docking_3d_1796738001844.jpg';
 import molecularDynamicsImg from '../assets/images/molecular_dynamics_md_1796738670883.jpg';
@@ -326,20 +327,34 @@ export const Overview: React.FC<OverviewProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {CORE_VALUES.map((val) => (
             <div
               key={val.letter}
-              className="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80 hover:border-blue-400 hover:shadow-xs transition space-y-2.5"
+              className="rounded-2xl bg-slate-50/90 border border-slate-200/80 hover:border-blue-400 hover:shadow-md transition overflow-hidden flex flex-col group"
             >
-              <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${val.color} text-white font-extrabold text-base flex items-center justify-center shadow-xs`}>
-                {val.letter}
+              <div className="aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-900 via-[#0b3b70] to-slate-800 border-b border-slate-200">
+                <img
+                  src={val.image}
+                  alt={val.imageAlt}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </div>
-              <div className="text-base sm:text-lg font-extrabold text-slate-900">{val.title}</div>
-              <div className="text-xs sm:text-sm font-semibold text-blue-700">{val.subtitle}</div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {val.description}
-              </p>
+              <div className="p-4 sm:p-5 space-y-2.5 flex-1">
+                <div className="flex items-center gap-2.5">
+                  <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${val.color} text-white font-extrabold text-sm flex items-center justify-center shadow-xs shrink-0`}>
+                    {val.letter}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-base font-extrabold text-slate-900 leading-tight">{val.title}</div>
+                    <div className="text-xs font-semibold text-blue-700 leading-tight mt-0.5">{val.subtitle}</div>
+                  </div>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {val.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
@@ -372,12 +387,19 @@ export const Overview: React.FC<OverviewProps> = ({
             >
               <div>
                 <div className="aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-900 via-[#0b3b70] to-slate-800 border-b border-slate-200 relative">
-                  <img
-                    src={act.image}
-                    alt={act.imageAlt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+                  {act.image ? (
+                    <img
+                      src={act.image}
+                      alt={act.imageAlt}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : act.visualVariant ? (
+                    <ScientificVisual
+                      variant={act.visualVariant}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : null}
                 </div>
                 <div className="p-5 space-y-2.5">
                   <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
@@ -410,12 +432,19 @@ export const Overview: React.FC<OverviewProps> = ({
             >
               <div>
                 <div className="aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-800 via-[#0b3b70] to-slate-900 border-b border-slate-200 relative">
-                  <img
-                    src={act.image}
-                    alt={act.imageAlt}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+                  {act.image ? (
+                    <img
+                      src={act.image}
+                      alt={act.imageAlt}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : act.visualVariant ? (
+                    <ScientificVisual
+                      variant={act.visualVariant}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : null}
                 </div>
                 <div className="p-5 space-y-2">
                   <div className="text-xs font-semibold text-[#0b3b70]">

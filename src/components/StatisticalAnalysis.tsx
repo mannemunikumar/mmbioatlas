@@ -13,8 +13,7 @@ import {
   FileSpreadsheet,
   Check
 } from 'lucide-react';
-import surveyDataImg from '../assets/images/survey_data_analytics_1796739250667.jpg';
-import statModelingImg from '../assets/images/statistical_modeling_visual_1796739250323.jpg';
+import { ScientificVisual } from './ScientificVisuals';
 
 interface StatisticalAnalysisProps {
   onOpenConsultation?: (service: string) => void;
@@ -68,11 +67,9 @@ export const StatisticalAnalysis: React.FC<StatisticalAnalysisProps> = ({ onOpen
         <div className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl overflow-hidden flex flex-col justify-between group">
           <div>
             <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800">
-              <img
-                src={surveyDataImg}
-                alt="Indian biostatistician examining stacked Likert-scale bar charts, psychometric correlation matrix, and clinical survey datasets"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              <ScientificVisual
+                variant="stats-survey"
+                className="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
             <div className="p-8 space-y-4">
@@ -116,11 +113,9 @@ export const StatisticalAnalysis: React.FC<StatisticalAnalysisProps> = ({ onOpen
         <div className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl overflow-hidden flex flex-col justify-between group">
           <div>
             <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800">
-              <img
-                src={statModelingImg}
-                alt="Advanced biostatistical modeling plots showing Kaplan-Meier survival curves, ANOVA distributions, and multivariate regressions"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              <ScientificVisual
+                variant="stats-modeling"
+                className="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
             <div className="p-8 space-y-4">
