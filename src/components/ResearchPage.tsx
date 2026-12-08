@@ -1,27 +1,58 @@
 import React, { useState } from 'react';
-import { 
-  BookOpen, 
-  Dna, 
-  Layers, 
-  Cpu, 
-  BarChart3, 
-  Award, 
-  ExternalLink, 
-  CheckCircle2, 
-  Globe2, 
-  FileCheck2, 
+import {
+  BookOpen,
+  Dna,
+  Layers,
+  Cpu,
+  BarChart3,
+  CheckCircle2,
   ArrowRight,
-  Sparkles,
   Send,
-  FlaskConical
 } from 'lucide-react';
-import { RESEARCH_THEMES, PUBLICATION_HIGHLIGHTS } from '../data/researchData';
+import { RESEARCH_THEMES } from '../data/researchData';
 import { AtlasView } from '../types';
+import publicationsImpactImg from '../assets/images/academic_publications_impact_1796742211336.jpg';
+import molecularDynamicsImg from '../assets/images/molecular_dynamics_md_1796738670883.jpg';
+import singleCellSpatialImg from '../assets/images/single_cell_spatial_omics_1796742210620.jpg';
+import pathogenAmrImg from '../assets/images/pathogen_amr_genomics_1796742212636.jpg';
+import statModelingImg from '../assets/images/statistical_modeling_visual_1796739250323.jpg';
+import grantCollaborationImg from '../assets/images/grant_mou_collaboration_1796742212732.jpg';
 
 interface ResearchPageProps {
   onSelectView: (view: AtlasView) => void;
   onOpenConsultation: (serviceCategory?: string) => void;
 }
+
+const THEME_VISUALS: Record<
+  string,
+  { src: string; alt: string; caption: string; badge: string; objectPosition?: string }
+> = {
+  'theme-structural-biophysics': {
+    src: molecularDynamicsImg,
+    alt: 'Explicit-solvent atomistic molecular dynamics simulation of a protein-ligand complex in a physiological water box',
+    caption: 'Atomistic Molecular Dynamics & Allosteric Conformational Ensembles',
+    badge: 'GROMACS · CHARMM36m',
+  },
+  'theme-single-cell-transcriptomics': {
+    src: singleCellSpatialImg,
+    alt: 'Single-cell RNA-seq UMAP cluster manifold alongside fluorescence spatial transcriptomics tissue mapping',
+    caption: 'Single-Cell UMAP Manifold & Spatial Transcriptomics Deconvolution',
+    badge: 'Seurat · Scanpy',
+    objectPosition: 'object-top',
+  },
+  'theme-antimicrobial-genomics': {
+    src: pathogenAmrImg,
+    alt: 'Circular bacterial plasmid DNA rings, resistance gene tracks, and phylogenetic metagenomics arcs',
+    caption: 'Circular Pathogen Genomes, Plasmid Mobilomes & AMR Surveillance',
+    badge: 'CARD · Kraken2 · HUMAnN 3',
+  },
+  'theme-biostatistics-epidemiology': {
+    src: statModelingImg,
+    alt: 'Kaplan-Meier survival curves, ANOVA distributions, and multivariable biostatistical regression plots',
+    caption: 'Survival Hazard Modeling, Multivariate Inference & Power Validation',
+    badge: 'R stats · G*Power 3.1',
+  },
+};
 
 export const ResearchPage: React.FC<ResearchPageProps> = ({
   onSelectView,
@@ -30,68 +61,61 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
   const [activeThemeId, setActiveThemeId] = useState<string>(RESEARCH_THEMES[0].id);
 
   const activeTheme = RESEARCH_THEMES.find((t) => t.id === activeThemeId) || RESEARCH_THEMES[0];
+  const activeVisual = THEME_VISUALS[activeTheme.id] || THEME_VISUALS['theme-structural-biophysics'];
 
   return (
-    <div className="space-y-10 animate-fadeIn">
+    <div id="publications-page" className="space-y-10 animate-fadeIn">
       {/* Hero Banner */}
       <section className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#071d33] via-[#0b2b4f] to-[#071d33] border border-blue-900/40 text-white shadow-lg relative overflow-hidden">
-        <div className="max-w-3xl space-y-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-sky-300 text-xs font-semibold">
-            <BookOpen className="w-3.5 h-3.5 text-sky-400" />
-            <span>Peer-Reviewed Journals &amp; Grant Consortia</span>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
+            <div className="inline-flex items-center gap-2 text-sky-300 text-xs font-semibold">
+              <BookOpen className="w-3.5 h-3.5 text-sky-400" />
+              <span>Peer-Reviewed Journals · Grant Consortia</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight text-balance">
+              Academic Publications &amp;{' '}
+              <span className="bg-gradient-to-r from-sky-300 via-teal-200 to-emerald-300 bg-clip-text text-transparent">
+                Scientific Impact
+              </span>
+            </h1>
+
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+              At M &amp; M BioATLAS, scholarly dissemination bridges high-performance bio-computing with peer-reviewed biological validation. Our indexed publications span atomistic biophysics, multi-omics biomarker mapping, antimicrobial resistance surveillance, and rigorous biostatistical modeling in international peer-reviewed journals.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs">
+              <button
+                onClick={() => onOpenConsultation('writing')}
+                className="flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-sm whitespace-nowrap"
+              >
+                <Send className="w-4 h-4" />
+                <span>Propose Collaborative Publication</span>
+              </button>
+            </div>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            Academic Publications &amp;{' '}
-            <span className="bg-gradient-to-r from-sky-300 via-teal-200 to-emerald-300 bg-clip-text text-transparent">
-              Scientific Impact
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-            At M &amp; M BioATLAS, scholarly dissemination bridges high-performance bio-computing with peer-reviewed biological validation. Our indexed publications span atomistic biophysics, multi-omics biomarker mapping, antimicrobial resistance surveillance, and rigorous biostatistical modeling in top-tier Q1/Q2 journals.
-          </p>
-
-          <div className="pt-2 flex flex-wrap items-center gap-3 text-xs">
-            <button
-              onClick={() => onOpenConsultation('writing')}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-sm"
-            >
-              <Send className="w-4 h-4" />
-              <span>Propose Collaborative Publication</span>
-            </button>
+          <div className="lg:col-span-5">
+            <figure className="h-full min-h-[240px] rounded-2xl overflow-hidden border border-sky-400/25 bg-slate-950 shadow-xl flex flex-col">
+              <div className="flex-1 overflow-hidden bg-slate-950">
+                <img
+                  src={publicationsImpactImg}
+                  alt="Indian biomedical researchers reviewing peer-reviewed manuscript figures and bioinformatics results at a research workstation"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2.5 bg-slate-950/90 border-t border-slate-800 text-xs text-slate-300 flex items-center justify-between gap-2">
+                <span className="font-medium text-white">Peer-Reviewed Scholarly Dissemination</span>
+                <span className="text-sky-300 font-mono">ICMJE · Reproducible</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
         {/* Ambient Decorative Accents */}
         <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-radial from-teal-400 to-transparent pointer-events-none" />
-      </section>
-
-      {/* Research Impact Metrics */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-blue-700 uppercase tracking-wider">Indexed Papers</div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">120+</div>
-          <p className="text-[11px] text-slate-500">Co-authored &amp; supported articles in Q1/Q2 journals</p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Top Impact Factor</div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">14.7</div>
-          <p className="text-[11px] text-slate-500">Publications in high-impact international journals</p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-purple-700 uppercase tracking-wider">Simulation Trajectories</div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">12+ μs</div>
-          <p className="text-[11px] text-slate-500">Cumulative atomistic MD runtime completed</p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-amber-700 uppercase tracking-wider">Grant Support</div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">$3.2M+</div>
-          <p className="text-[11px] text-slate-500">Collaborative research grant funding enabled</p>
-        </div>
       </section>
 
       {/* Interactive Research Themes Explorer */}
@@ -108,9 +132,9 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Navigation list */}
-          <div className="lg:col-span-4 space-y-2">
+          <div className="lg:col-span-4 space-y-2.5">
             {RESEARCH_THEMES.map((theme) => {
               const isSelected = activeTheme.id === theme.id;
               return (
@@ -123,9 +147,11 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
                       : 'bg-white text-slate-700 border-slate-200/90 hover:bg-slate-50 hover:border-slate-300'
                   }`}
                 >
-                  <div className={`p-2.5 rounded-xl shrink-0 mt-0.5 ${
-                    isSelected ? 'bg-white/10 text-sky-300' : 'bg-slate-100 text-slate-600'
-                  }`}>
+                  <div
+                    className={`p-2.5 rounded-xl shrink-0 mt-0.5 ${
+                      isSelected ? 'bg-white/10 text-sky-300' : 'bg-slate-100 text-slate-600'
+                    }`}
+                  >
                     {theme.iconName === 'Cpu' && <Cpu className="w-5 h-5" />}
                     {theme.iconName === 'Layers' && <Layers className="w-5 h-5" />}
                     {theme.iconName === 'Dna' && <Dna className="w-5 h-5" />}
@@ -133,9 +159,11 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
                   </div>
                   <div>
                     <div className="text-sm font-bold leading-tight">{theme.title}</div>
-                    <div className={`text-[11px] mt-1 line-clamp-1 ${
-                      isSelected ? 'text-sky-200' : 'text-slate-500'
-                    }`}>
+                    <div
+                      className={`text-[11px] mt-1 line-clamp-1 ${
+                        isSelected ? 'text-sky-200' : 'text-slate-500'
+                      }`}
+                    >
                       {theme.tagline}
                     </div>
                   </div>
@@ -144,51 +172,71 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
             })}
           </div>
 
-          {/* Active theme details */}
-          <div className="lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-6">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-[#0b3b70] border border-blue-200">
-                Active Research Focus
-              </span>
-              <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
-                {activeTheme.title}
-              </h3>
-              <p className="text-xs font-medium text-blue-700">
-                {activeTheme.tagline}
-              </p>
-              <p className="text-sm text-slate-600 leading-relaxed pt-2">
-                {activeTheme.description}
-              </p>
-            </div>
-
-            {/* Key Topics List */}
-            <div className="space-y-3 pt-4 border-t border-slate-100">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                Key Methodological Priorities:
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {activeTheme.keyTopics.map((topic, idx) => (
-                  <div key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2.5 text-xs text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{topic}</span>
-                  </div>
-                ))}
+          {/* Active theme details with dynamic domain visual */}
+          <div className="lg:col-span-8 rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <figure className="w-full bg-slate-950 border-b border-slate-200">
+              <div className="aspect-[16/9] max-h-[300px] w-full overflow-hidden bg-slate-950">
+                <img
+                  src={activeVisual.src}
+                  alt={activeVisual.alt}
+                  referrerPolicy="no-referrer"
+                  className={`w-full h-full object-cover ${activeVisual.objectPosition || 'object-center'}`}
+                />
               </div>
-            </div>
+              <figcaption className="px-6 py-2.5 bg-slate-950 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-medium text-white">{activeVisual.caption}</span>
+                <span className="font-mono text-sky-300">{activeVisual.badge}</span>
+              </figcaption>
+            </figure>
 
-            {/* Benchmarks & Tools */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4 text-xs">
-              <div>
-                <span className="font-bold text-slate-800">Computational Standards: </span>
-                <span className="text-slate-600">{activeTheme.benchmarks}</span>
+            <div className="p-6 sm:p-8 space-y-6">
+              <div className="space-y-2">
+                <div className="text-xs font-semibold text-[#0b3b70]">
+                  Active Research Focus
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
+                  {activeTheme.title}
+                </h3>
+                <p className="text-xs font-medium text-blue-700">
+                  {activeTheme.tagline}
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed pt-1">
+                  {activeTheme.description}
+                </p>
               </div>
-              <button
-                onClick={() => onSelectView('cro-services')}
-                className="text-xs font-semibold text-[#0b3b70] hover:text-blue-900 flex items-center gap-1 shrink-0"
-              >
-                <span>Interactive Tool</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+
+              {/* Key Topics List */}
+              <div className="space-y-3 pt-4 border-t border-slate-100">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Key Methodological Priorities:
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {activeTheme.keyTopics.map((topic, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2.5 text-xs text-slate-700"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{topic}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Benchmarks & Tools */}
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div>
+                  <span className="font-bold text-slate-800">Computational Standards: </span>
+                  <span className="text-slate-600">{activeTheme.benchmarks}</span>
+                </div>
+                <button
+                  onClick={() => onSelectView('cro-services')}
+                  className="text-xs font-semibold text-[#0b3b70] hover:text-blue-900 flex items-center gap-1 shrink-0 whitespace-nowrap"
+                >
+                  <span>Interactive Tool</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -196,19 +244,47 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
 
       {/* Grant & Institutional Consortia Support */}
       <section className="p-8 sm:p-10 rounded-3xl bg-slate-100/80 border border-slate-200 space-y-6">
-        <div className="max-w-2xl space-y-2">
-          <div className="text-xs font-semibold text-[#0b3b70] uppercase tracking-wider">
-            Grant Formulation &amp; Consortia
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-3">
+            <div className="text-xs font-semibold text-[#0b3b70] uppercase tracking-wider">
+              Grant Formulation &amp; Consortia
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight text-balance">
+              Research Grant Partnership &amp; MoUs
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              M &amp; M BioATLAS co-applies as computational biology industry partners on national and international research grants (DBT, ICMR, DST, NIH, and Horizon Europe), supplying in silico modeling sections, G*Power statistical justification, and cloud data architecture.
+            </p>
+            <div className="pt-2">
+              <button
+                onClick={() => onOpenConsultation('cro')}
+                className="px-5 py-2.5 rounded-xl bg-[#0b3b70] hover:bg-[#082e59] text-white text-xs font-semibold transition shadow-xs inline-flex items-center gap-2 whitespace-nowrap"
+              >
+                <span>Inquire About Institutional MoUs &amp; Grant Partnerships</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
-          <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Research Grant Partnership &amp; MoUs
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            M &amp; M BioATLAS co-applies as computational biology industry partners on national and international research grants (DBT, ICMR, DST, NIH, and Horizon Europe), supplying in silico modeling sections, G*Power statistical justification, and cloud data architecture.
-          </p>
+
+          <div className="lg:col-span-5">
+            <figure className="h-full min-h-[210px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-xs flex flex-col">
+              <div className="flex-1 overflow-hidden bg-slate-900">
+                <img
+                  src={grantCollaborationImg}
+                  alt="Indian university faculty and computational biology scientists collaborating on a research grant proposal and structural biology diagrams"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2 bg-white border-t border-slate-200 text-[11px] text-slate-600 flex items-center justify-between gap-2">
+                <span className="font-semibold text-slate-900">Academic &amp; Institutional MoUs</span>
+                <span className="font-mono text-[#0b3b70]">DBT · ICMR · DST · NIH</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div className="p-4 rounded-2xl bg-white border border-slate-200/90 space-y-1.5">
             <div className="text-xs font-bold text-slate-900">Pre-Grant Preliminary Data</div>
             <p className="text-[11px] text-slate-500">
@@ -229,16 +305,6 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
               Assigned Ph.D.-level bioinformaticians embedded with laboratory PIs to analyze data in real time.
             </p>
           </div>
-        </div>
-
-        <div className="pt-2">
-          <button
-            onClick={() => onOpenConsultation('cro')}
-            className="px-5 py-2.5 rounded-xl bg-[#0b3b70] hover:bg-[#082e59] text-white text-xs font-semibold transition shadow-xs flex items-center gap-2"
-          >
-            <span>Inquire About Institutional MoUs &amp; Grant Partnerships</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
         </div>
       </section>
     </div>

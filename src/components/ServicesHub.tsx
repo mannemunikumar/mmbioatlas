@@ -161,7 +161,7 @@ export const ServicesHub: React.FC<ServicesHubProps> = ({
     : services.filter(s => s.category === selectedCategory);
 
   return (
-    <div className="space-y-10 animate-fadeIn">
+    <div id="services-hub-page" className="space-y-10 animate-fadeIn">
       {/* Header Banner */}
       <section className="p-8 sm:p-12 lg:p-14 rounded-3xl bg-gradient-to-br from-slate-900 via-[#0b2b4f] to-slate-900 border border-slate-800 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">

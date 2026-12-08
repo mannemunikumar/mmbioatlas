@@ -92,7 +92,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
   },
   {
     id: 'proj-oncology-q1-manuscript',
-    title: 'Q1 Manuscript Development & Journal Reviewer Rebuttal Strategy',
+    title: 'Manuscript Development & Journal Reviewer Rebuttal Strategy',
     category: 'publications',
     categoryLabel: 'Academic Dissemination',
     tagline: 'End-to-end scientific drafting, statistical re-modeling, and high-impact publishing',

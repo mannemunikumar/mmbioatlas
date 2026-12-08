@@ -46,7 +46,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   });
 
   return (
-    <div className="space-y-10 animate-fadeIn">
+    <div id="projects-page" className="space-y-10 animate-fadeIn">
       {/* Hero Banner */}
       <section className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#0b2b4f] to-[#0c2340] border border-blue-900/40 text-white shadow-lg relative overflow-hidden">
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -108,33 +108,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
         {/* Ambient Decorative Accents */}
         <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-radial from-blue-400 to-transparent pointer-events-none" />
-      </section>
-
-      {/* Cumulative Metrics Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-blue-700 uppercase tracking-wider">Completed Projects</div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">450+</div>
-          <p className="text-[11px] text-slate-500">CRO simulations, RNA-Seq runs &amp; manuscripts</p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Client Retention</div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">96%</div>
-          <p className="text-[11px] text-slate-500">Repeat academic and biotech research partnerships</p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-purple-700 uppercase tracking-wider">Average Turnaround</div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">3.2 Wks</div>
-          <p className="text-[11px] text-slate-500">Rapid execution without compromising rigor</p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-1">
-          <div className="text-xs font-bold text-amber-700 uppercase tracking-wider">IP Disputes</div>
-          <div className="text-3xl font-extrabold text-slate-900 tracking-tight">Zero</div>
-          <p className="text-[11px] text-slate-500">100% intellectual property transferred to clients</p>
-        </div>
       </section>
 
       {/* Filter and Search Controls */}

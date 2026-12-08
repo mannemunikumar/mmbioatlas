@@ -23,9 +23,10 @@ import {
   Github,
   Globe,
   Phone,
-  Mail
+  Mail,
+  Award,
+  UserPlus
 } from 'lucide-react';
-import { Logo } from './Logo';
 import { AtlasView } from '../types';
 import { LEADERSHIP_CONTACT } from '../data/organizationData';
 
@@ -54,7 +55,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'research', label: 'Publications', icon: <BookOpen className="w-3.5 h-3.5" /> },
     { id: 'rd', label: 'R&D', icon: <FlaskConical className="w-3.5 h-3.5" /> },
     { id: 'projects', label: 'Projects', icon: <Briefcase className="w-3.5 h-3.5" /> },
+    { id: 'achievements', label: 'Achievements', icon: <Award className="w-3.5 h-3.5" /> },
     { id: 'training', label: 'Training', icon: <GraduationCap className="w-3.5 h-3.5" /> },
+    { id: 'careers', label: 'Careers', icon: <UserPlus className="w-3.5 h-3.5" /> },
     { id: 'contact', label: 'Contact', icon: <PhoneCall className="w-3.5 h-3.5" /> },
   ];
 
@@ -141,14 +144,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Brand Logo */}
           <div 
             onClick={() => onSelectView('overview')}
-            className="cursor-pointer group py-2 shrink-0"
+            className="cursor-pointer group py-1 shrink-0 flex items-center"
             id="brand-logo-button"
           >
-            <Logo size="md" variant="full" theme="light" />
+            <img
+              src="/assets/aistudio/MMBioATLAS_gmail_profile_512_5b96c27f.jpg"
+              alt="M & M BioATLAS"
+              referrerPolicy="no-referrer"
+              className="h-14 sm:h-[68px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            />
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center justify-end gap-2 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200/80 shadow-xs ml-auto">
+          <nav className="hidden lg:flex items-center justify-end gap-1 xl:gap-1.5 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200/80 shadow-xs ml-auto">
             {mainNavItems.map((item) => {
               if (item.id === 'services') {
                 return (
@@ -157,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       id={`nav-${item.id}`}
                       onClick={() => onSelectView('services')}
                       onMouseEnter={() => setServicesDropdownOpen(true)}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
+                      className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all whitespace-nowrap shrink-0 ${
                         isServicesActive
                           ? 'bg-[#0b3b70] text-white shadow-sm'
                           : 'text-slate-600 hover:text-[#0b3b70] hover:bg-white/80 border border-transparent'
@@ -204,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={item.id}
                   id={`nav-${item.id}`}
                   onClick={() => onSelectView(item.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
+                  className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-[#0b3b70] text-white shadow-sm'
                       : 'text-slate-600 hover:text-[#0b3b70] hover:bg-white/80 border border-transparent'

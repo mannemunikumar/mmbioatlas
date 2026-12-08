@@ -1,5 +1,4 @@
 import React from 'react';
-import { Logo } from './Logo';
 import { AtlasView } from '../types';
 import { 
   ShieldCheck, 
@@ -24,7 +23,14 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-10">
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
-            <Logo size="md" variant="full" theme="dark" />
+            <div className="inline-flex items-center rounded-2xl bg-white p-2.5 shadow-sm border border-white/10">
+              <img
+                src="/assets/aistudio/MMBioATLAS_1558a765.png"
+                alt="M & M BioATLAS"
+                referrerPolicy="no-referrer"
+                className="h-24 w-auto object-contain"
+              />
+            </div>
             <p className="text-xs text-slate-300 leading-relaxed font-normal max-w-sm">
               M &amp; M BioATLAS bridges computational biology with impactful scientific discovery. The institution provides end-to-end research support—from atomistic molecular dynamics to Q1 academic publishing—while training the next generation of computational life scientists through hands-on project cohorts.
             </p>
@@ -137,10 +143,26 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
               </li>
               <li>
                 <button
+                  onClick={() => onSelectView('achievements')}
+                  className="hover:text-sky-300 transition text-left"
+                >
+                  Achievements &amp; Milestones
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onSelectView('training')}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Training &amp; Fellowships
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onSelectView('careers')}
+                  className="hover:text-sky-300 transition text-left"
+                >
+                  Careers
                 </button>
               </li>
               <li>
@@ -265,7 +287,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
         {/* Bottom bar */}
         <div className="pt-8 border-t border-blue-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            &copy; {new Date().getFullYear()} M &amp; M BioATLAS. All rights reserved.
+            &copy; 2027 M &amp; M BioATLAS. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a

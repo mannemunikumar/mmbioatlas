@@ -6,6 +6,8 @@ import { ServicesHub } from './components/ServicesHub';
 import { ResearchPage } from './components/ResearchPage';
 import { RdPage } from './components/RdPage';
 import { ProjectsPage } from './components/ProjectsPage';
+import { AchievementsPage } from './components/AchievementsPage';
+import { CareersPage } from './components/CareersPage';
 import { ContactPage } from './components/ContactPage';
 import { CroServices } from './components/CroServices';
 import { AcademicWriting } from './components/AcademicWriting';
@@ -125,6 +127,19 @@ export default function App() {
           <ProjectsPage
             onSelectView={handleNavigateWithDetail}
             onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentView === 'achievements' && (
+          <AchievementsPage
+            onSelectView={handleNavigateWithDetail}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentView === 'careers' && (
+          <CareersPage
+            onSelectView={handleNavigateWithDetail}
           />
         )}
 
