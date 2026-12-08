@@ -16,6 +16,7 @@ import {
   Terminal,
   Send
 } from 'lucide-react';
+import trainingCohortImg from '../assets/images/indian_training_mentorship_1796738670836.jpg';
 
 interface TrainingProgramsProps {
   onOpenEnrollment?: (program: string) => void;
@@ -27,30 +28,49 @@ export const TrainingPrograms: React.FC<TrainingProgramsProps> = ({ onOpenEnroll
   return (
     <div className="space-y-10">
       {/* Section Header */}
-      <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm">
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
-            <GraduationCap className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Project-Based Bioinformatics Academy</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0b3b70]">
-            Training &amp; Research Projects
-          </h1>
-          <p className="text-base text-emerald-800 font-medium italic">
-            Equipping students, scholars, and professionals with industry-standard computational skills.
-          </p>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            The programs combine live mentorship from veteran bioinformaticians, dedicated high-performance Linux cloud environments, and hands-on publication-oriented project execution.
-          </p>
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium w-fit">
+              <GraduationCap className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Project-Based Bioinformatics Academy</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0b3b70] text-balance">
+              Training &amp; Research Projects
+            </h1>
+            <p className="text-base text-emerald-800 font-medium italic">
+              Equipping students, scholars, and professionals with industry-standard computational skills.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The programs combine live mentorship from veteran bioinformaticians, dedicated high-performance Linux cloud environments, and hands-on publication-oriented project execution.
+            </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => onOpenEnrollment && onOpenEnrollment('training-3m')}
-              className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-2 shadow-sm transition"
-            >
-              <span>Join a Training Program</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => onOpenEnrollment && onOpenEnrollment('training-3m')}
+                className="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-2 shadow-sm transition"
+              >
+                <span>Join a Training Program</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <figure className="h-full min-h-[240px] rounded-xl overflow-hidden border border-slate-200 bg-slate-900 flex flex-col">
+              <div className="flex-1 overflow-hidden bg-slate-900">
+                <img
+                  src={trainingCohortImg}
+                  alt="Bioinformatics mentor guiding scholars through phylogenetic trees and RNA-Seq analysis on Linux workstations"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-2">
+                <span className="font-medium text-slate-800">Dedicated Cloud Linux Workstations</span>
+                <span className="text-emerald-700 font-medium">1-on-1 Mentorship</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>

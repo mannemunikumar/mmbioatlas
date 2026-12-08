@@ -9,7 +9,7 @@ import {
   GraduationCap,
   Github
 } from 'lucide-react';
-import { LEADERSHIP_CONTACT } from '../data/organizationData';
+import { LEADERSHIP_CONTACT, CO_FOUNDER_CONTACT } from '../data/organizationData';
 
 interface FooterProps {
   onSelectView: (view: AtlasView) => void;
@@ -222,26 +222,34 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
           {/* Contact & Inquiries */}
           <div>
             <h4 className="text-xs uppercase tracking-wider text-white font-bold mb-3 font-sans">
-              Director &amp; Inquiries
+              Leadership &amp; Inquiries
             </h4>
             <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                <div className="text-[10px] uppercase font-mono tracking-wider text-sky-400">Head of Research</div>
-                <div className="font-bold text-white text-xs">{LEADERSHIP_CONTACT.name}, {LEADERSHIP_CONTACT.credentials}</div>
-                <a
-                  href={`tel:${LEADERSHIP_CONTACT.phoneRaw}`}
-                  className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold text-xs pt-0.5 transition"
-                >
-                  <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-                  <span>Phone: {LEADERSHIP_CONTACT.phoneDisplay}</span>
-                </a>
-                <a
-                  href={`mailto:${LEADERSHIP_CONTACT.mailtoRecipients}`}
-                  className="flex items-center gap-1.5 text-sky-300 hover:text-white font-medium text-[11px] font-mono transition break-all"
-                >
-                  <Mail className="w-3.5 h-3.5 shrink-0 text-sky-400" />
-                  <span>{LEADERSHIP_CONTACT.email}</span>
-                </a>
+              <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                <div className="space-y-0.5">
+                  <div className="text-[10px] uppercase font-mono tracking-wider text-sky-400">Founder &amp; Director</div>
+                  <div className="font-bold text-white text-xs">{LEADERSHIP_CONTACT.name}, {LEADERSHIP_CONTACT.credentials}</div>
+                </div>
+                <div className="pt-1.5 border-t border-white/10 space-y-0.5">
+                  <div className="text-[10px] uppercase font-mono tracking-wider text-teal-400">Co-Founder</div>
+                  <div className="font-bold text-white text-xs">{CO_FOUNDER_CONTACT.name}, {CO_FOUNDER_CONTACT.credentials}</div>
+                </div>
+                <div className="pt-1.5 border-t border-white/10 space-y-1">
+                  <a
+                    href={`tel:${LEADERSHIP_CONTACT.phoneRaw}`}
+                    className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold text-xs transition"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                    <span>Phone: {LEADERSHIP_CONTACT.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={`mailto:${LEADERSHIP_CONTACT.mailtoRecipients}`}
+                    className="flex items-center gap-1.5 text-sky-300 hover:text-white font-medium text-[11px] font-mono transition break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 shrink-0 text-sky-400" />
+                    <span>{LEADERSHIP_CONTACT.email}</span>
+                  </a>
+                </div>
               </div>
 
               <button

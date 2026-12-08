@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { PROJECTS_LIST, ProjectItem } from '../data/projectsData';
 import { AtlasView } from '../types';
+import molecularDockingImg from '../assets/images/molecular_docking_3d_1796738001844.jpg';
 
 interface ProjectsPageProps {
   onSelectView: (view: AtlasView) => void;
@@ -48,41 +49,60 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
     <div className="space-y-10 animate-fadeIn">
       {/* Hero Banner */}
       <section className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#0c2340] via-[#0b2b4f] to-[#0c2340] border border-blue-900/40 text-white shadow-lg relative overflow-hidden">
-        <div className="max-w-3xl space-y-4 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-sky-300 text-xs font-semibold">
-            <Briefcase className="w-3.5 h-3.5 text-sky-400" />
-            <span>Proven Scientific Execution</span>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-sky-300 text-xs font-semibold w-fit">
+              <Briefcase className="w-3.5 h-3.5 text-sky-400" />
+              <span>Proven Scientific Execution</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight font-sans text-balance">
+              Client Projects &amp;{' '}
+              <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-teal-300 bg-clip-text text-transparent">
+                Case Studies
+              </span>
+            </h1>
+
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+              Examine real-world research deliverables executed across biotechnology firms, pharmaceutical innovators, clinical trial centers, and university research groups. Every project adheres strictly to reproducible pipelines, transparent timelines, and comprehensive data ownership handover.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs">
+              <button
+                onClick={() => onOpenConsultation('cro')}
+                className="flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-sm"
+              >
+                <Send className="w-4 h-4" />
+                <span>Scope A Similar Project</span>
+              </button>
+              <button
+                onClick={() => {
+                  const el = document.getElementById('project-results');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm border border-white/20 transition"
+              >
+                <span>Explore Portfolio</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight font-sans">
-            Client Projects &amp;{' '}
-            <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-teal-300 bg-clip-text text-transparent">
-              Case Studies
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-            Examine real-world research deliverables executed across biotechnology firms, pharmaceutical innovators, clinical trial centers, and university research groups. Every project adheres strictly to reproducible pipelines, transparent timelines, and comprehensive data ownership handover.
-          </p>
-
-          <div className="pt-2 flex flex-wrap items-center gap-3 text-xs">
-            <button
-              onClick={() => onOpenConsultation('cro')}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs sm:text-sm transition shadow-sm"
-            >
-              <Send className="w-4 h-4" />
-              <span>Scope A Similar Project</span>
-            </button>
-            <button
-              onClick={() => {
-                const el = document.getElementById('project-results');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs sm:text-sm border border-white/20 transition"
-            >
-              <span>Explore Portfolio</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+          <div className="lg:col-span-5">
+            <figure className="h-full min-h-[240px] rounded-2xl overflow-hidden border border-sky-400/25 bg-slate-950 shadow-xl flex flex-col">
+              <div className="flex-1 overflow-hidden bg-slate-950">
+                <img
+                  src={molecularDockingImg}
+                  alt="3D structural visualization of a protein-ligand molecular docking complex in an active binding site"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2.5 bg-slate-950/90 border-t border-slate-800 text-xs text-slate-300 flex items-center justify-between gap-2">
+                <span className="font-medium text-white">Atomistic Docking &amp; MD Deliverables</span>
+                <span className="text-sky-300 font-mono">100% IP Handover</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 

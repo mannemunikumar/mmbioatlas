@@ -30,9 +30,11 @@ import {
   CORE_VALUES, 
   ORGANIZATIONAL_ACTIVITIES,
   OrganizationActivity,
-  LEADERSHIP_CONTACT
+  LEADERSHIP_CONTACT,
+  CO_FOUNDER_CONTACT
 } from '../data/organizationData';
 import { AtlasView } from '../types';
+import researchLabImg from '../assets/images/bioinformatics_research_lab_1796737899137.jpg';
 
 interface AboutMissionProps {
   onSelectView: (view: AtlasView, detailId?: string) => void;
@@ -83,42 +85,63 @@ export const AboutMission: React.FC<AboutMissionProps> = ({
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-50/50 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-4xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-xs text-[#0b3b70] shadow-xs">
-            <Building2 className="w-3.5 h-3.5 text-blue-600" />
-            <span className="font-semibold">Corporate Profile &amp; Governance</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-600 font-medium">M &amp; M BioATLAS</span>
-          </div>
+        <div className="relative z-10 space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-xs text-[#0b3b70] shadow-xs w-fit">
+                <Building2 className="w-3.5 h-3.5 text-blue-600" />
+                <span className="font-semibold">Corporate Profile &amp; Governance</span>
+                <span className="text-slate-300">•</span>
+                <span className="text-slate-600 font-medium">M &amp; M BioATLAS</span>
+              </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-            Organization,{' '}
-            <span className="bg-gradient-to-r from-[#0b3b70] via-sky-700 to-teal-700 bg-clip-text text-transparent">
-              Mission &amp; Vision
-            </span>
-          </h1>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08] text-balance">
+                Organization,{' '}
+                <span className="bg-gradient-to-r from-[#0b3b70] via-sky-700 to-teal-700 bg-clip-text text-transparent">
+                  Mission &amp; Vision
+                </span>
+              </h1>
 
-          <p className="text-base sm:text-xl text-slate-600 leading-normal max-w-3xl font-normal">
-            Bridging computational biophysics, high-throughput multi-omics data science, and academic research excellence.
-          </p>
+              <p className="text-base sm:text-xl text-slate-600 leading-normal max-w-2xl font-normal">
+                Bridging computational biophysics, high-throughput multi-omics data science, and academic research excellence.
+              </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              onClick={() => {
-                const el = document.getElementById('org-activities-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b3b70] hover:bg-[#082e59] text-white font-semibold text-xs sm:text-sm transition shadow-sm active:scale-95"
-            >
-              <span>Explore Organizational Activities</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => onOpenConsultation && onOpenConsultation('cro')}
-              className="flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0b3b70] font-semibold text-xs sm:text-sm border border-slate-300 transition shadow-xs"
-            >
-              <span>Institutional Partnerships &amp; MoUs</span>
-            </button>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  onClick={() => {
+                    const el = document.getElementById('org-activities-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0b3b70] hover:bg-[#082e59] text-white font-semibold text-xs sm:text-sm transition shadow-sm active:scale-95"
+                >
+                  <span>Explore Organizational Activities</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => onOpenConsultation && onOpenConsultation('cro')}
+                  className="flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#0b3b70] font-semibold text-xs sm:text-sm border border-slate-300 transition shadow-xs"
+                >
+                  <span>Institutional Partnerships &amp; MoUs</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <figure className="h-full min-h-[260px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm flex flex-col">
+                <div className="flex-1 overflow-hidden bg-slate-900">
+                  <img
+                    src={researchLabImg}
+                    alt="M & M BioATLAS computational research team reviewing protein structures and genomic models"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption className="px-4 py-2.5 bg-white border-t border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-2">
+                  <span className="font-semibold text-slate-800">M &amp; M BioATLAS Research Hub</span>
+                  <span className="text-slate-500">Hyderabad, India</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
 
           {/* Institutional Highlights */}
@@ -363,18 +386,18 @@ export const AboutMission: React.FC<AboutMissionProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
           <div>
             <span className="text-xs font-mono uppercase tracking-wider text-[#0b3b70] font-bold">
-              Institutional Governance
+              Institutional Leadership
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-              Scientific Directorate &amp; Principal Investigator
+              Founding Leadership &amp; Scientific Directorate
             </h2>
             <p className="text-xs text-slate-600 mt-0.5">
-              Direct computational oversight, research methodology validation, and international collaboration leadership.
+              Executive research oversight, institutional operations governance, and international collaboration leadership.
             </p>
           </div>
           <div className="flex items-center gap-2">
             <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold border border-blue-200">
-              Ph.D. Research Desk
+              Leadership Desk
             </span>
           </div>
         </div>
@@ -450,6 +473,64 @@ export const AboutMission: React.FC<AboutMissionProps> = ({
             >
               <Mail className="w-4 h-4" />
               <span>Schedule Consultation</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Co-Founder Executive Card */}
+        <div className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-teal-600 to-cyan-500 p-0.5 shadow-md shrink-0">
+              <div className="w-full h-full rounded-2xl bg-white flex items-center justify-center text-teal-700">
+                <Award className="w-9 h-9" />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-mono font-bold text-teal-700 uppercase tracking-wide">
+                  {CO_FOUNDER_CONTACT.designation}
+                </span>
+                <span className="text-slate-300">•</span>
+                <span className="text-xs text-slate-500">{CO_FOUNDER_CONTACT.affiliation}</span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                {CO_FOUNDER_CONTACT.name},{' '}
+                <span className="text-teal-700 font-mono text-base font-semibold">
+                  {CO_FOUNDER_CONTACT.credentials}
+                </span>
+              </h3>
+
+              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
+                {CO_FOUNDER_CONTACT.bio}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                {CO_FOUNDER_CONTACT.expertise.map((item, idx) => (
+                  <span key={idx} className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 pt-2 lg:pt-0">
+            <a
+              href={`mailto:${CO_FOUNDER_CONTACT.mailtoRecipients}?subject=Operations%20%26%20Academic%20Coordination%20Inquiry%20-%20Mrs.%20Munidivya`}
+              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs transition border border-teal-200 font-mono"
+            >
+              <Mail className="w-4 h-4 text-teal-700" />
+              <span>{CO_FOUNDER_CONTACT.email}</span>
+            </a>
+
+            <button
+              onClick={() => onSelectView('contact')}
+              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0b3b70] hover:bg-[#082e59] text-white font-semibold text-xs transition"
+            >
+              <Users className="w-4 h-4" />
+              <span>Connect with Operations</span>
             </button>
           </div>
         </div>

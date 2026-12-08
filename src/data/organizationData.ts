@@ -257,7 +257,7 @@ export const ORGANIZATIONAL_ACTIVITIES: OrganizationActivity[] = [
 export const LEADERSHIP_CONTACT = {
   name: 'Dr. Manne Munikumar',
   credentials: 'MSc., PhD',
-  designation: 'Director & Principal Scientist',
+  designation: 'Founder, Director & Principal Scientist',
   affiliation: 'M & M BioATLAS Innovation Hub',
   phone: '+91 9492373997',
   phoneDisplay: '+ 91 9492373997',
@@ -280,6 +280,22 @@ export const LEADERSHIP_CONTACT = {
     'Academic Manuscript & Grant Development',
     'Advanced Biostatistical Inference & Clinical Analytics'
   ],
-  bio: 'Dr. Manne Munikumar, MSc., PhD, serves as the Director and Principal Scientist at M & M BioATLAS. Leading multi-disciplinary research initiatives across computational biophysics, structural biology, and translational bio-computing, Dr. Munikumar mentors global research fellows and directs in silico contract research projects for academic institutions and biotechnology partners worldwide.'
+  bio: 'Dr. Manne Munikumar, MSc., PhD, serves as the Founder, Director, and Principal Scientist at M & M BioATLAS. Leading multi-disciplinary research initiatives across computational biophysics, structural biology, and translational bio-computing, Dr. Munikumar mentors global research fellows and directs in silico contract research projects for academic institutions and biotechnology partners worldwide.'
+};
+
+export const CO_FOUNDER_CONTACT = {
+  name: 'Mrs. Munidivya',
+  credentials: 'MSc.',
+  designation: 'Co-Founder & Head of Operations',
+  affiliation: 'M & M BioATLAS Innovation Hub',
+  email: 'mmbioatlas@gmail.com',
+  mailtoRecipients: 'mmbioatlas@gmail.com,mannemunikumar.bioinfo@gmail.com',
+  operatingHours: 'Mon - Sat (09:00 - 18:00 IST)',
+  expertise: [
+    'Institutional Operations & Research Administration',
+    'Training Cohorts & Academic Scholar Coordination',
+    'Quality Governance & Client Engagement'
+  ],
+  bio: 'Mrs. Munidivya, MSc., is the Co-Founder of M & M BioATLAS. Directing institutional operations, training cohort coordination, and academic partner relations, she ensures seamless project execution, responsive mentorship support, and quality governance across all CRO and educational programs.'
 };
 

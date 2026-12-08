@@ -38,6 +38,15 @@ import {
   ORGANIZATIONAL_ACTIVITIES 
 } from '../data/organizationData';
 import { HighResAnimatedDna } from './HighResAnimatedDna';
+import researchLabImg from '../assets/images/bioinformatics_research_lab_1796737899137.jpg';
+import molecularDockingImg from '../assets/images/molecular_docking_3d_1796738001844.jpg';
+import molecularDynamicsImg from '../assets/images/molecular_dynamics_md_1796738670883.jpg';
+import ngsAnalysisImg from '../assets/images/ngs_genomics_analysis_1796738672302.jpg';
+import trainingCohortImg from '../assets/images/indian_training_mentorship_1796738670836.jpg';
+import manuscriptWritingImg from '../assets/images/manuscript_writing_editorial_1796739248801.jpg';
+import thesisDissertationImg from '../assets/images/thesis_dissertation_review_1796739249442.jpg';
+import surveyDataImg from '../assets/images/survey_data_analytics_1796739250667.jpg';
+import statModelingImg from '../assets/images/statistical_modeling_visual_1796739250323.jpg';
 
 interface OverviewProps {
   onSelectView: (view: AtlasView, detailId?: string) => void;
@@ -191,18 +200,37 @@ export const Overview: React.FC<OverviewProps> = ({
       </section>
 
       {/* 2. ABOUT SECTION */}
-      <section className="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200/90 relative overflow-hidden shadow-sm space-y-6">
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0b3b70]">
-            <Compass className="w-4 h-4 text-blue-600" />
-            <span>About M &amp; M BioATLAS</span>
+      <section className="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200/90 relative overflow-hidden shadow-sm space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-4">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0b3b70]">
+              <Compass className="w-4 h-4 text-blue-600" />
+              <span>About M &amp; M BioATLAS</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight text-balance">
+              Bridging Computational Biology &amp; Scientific Impact
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+              Connecting advanced computational biophysics with reproducible discoveries, peer-reviewed publications, and hands-on researcher training.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Bridging Computational Biology &amp; Scientific Impact
-          </h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-normal">
-            Connecting advanced computational biophysics with reproducible discoveries, peer-reviewed publications, and hands-on researcher training.
-          </p>
+
+          <div className="lg:col-span-6">
+            <figure className="h-full min-h-[240px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 flex flex-col">
+              <div className="relative flex-1 overflow-hidden bg-slate-900">
+                <img
+                  src={researchLabImg}
+                  alt="Computational biologists analyzing 3D protein ribbon structures and genomic scatter plots at dual-monitor workstations"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-2">
+                <span className="font-medium text-slate-800">Computational Biology &amp; Bioinformatics Research Hub</span>
+                <span className="text-slate-500 whitespace-nowrap">Structural &amp; Multi-Omics Analysis</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
         {/* 4 Pillars Summary Grid */}
@@ -463,35 +491,42 @@ export const Overview: React.FC<OverviewProps> = ({
           {/* Molecular Docking */}
           <div 
             onClick={() => onSelectView('cro-services')}
-            className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between space-y-4 group"
+            className="rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
           >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0b3b70] group-hover:scale-110 transition-transform">
-                <Cpu className="w-5 h-5" />
+            <div>
+              <div className="aspect-[4/3] w-full overflow-hidden bg-slate-900 border-b border-slate-200">
+                <img
+                  src={molecularDockingImg}
+                  alt="3D protein enzyme ribbon structure binding a small-molecule ligand inside its active pocket"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#0b3b70] transition-colors">
-                Molecular Docking
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                High-throughput virtual screening of small molecules, macrocycles, and peptide-protein interactions.
-              </p>
-              
-              <ul className="text-xs text-slate-600 space-y-1.5 pt-2">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                  <span>Target binding affinity calculations (AutoDock Vina, Smina)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                  <span>Pharmacophore modeling &amp; 3D QSAR analysis</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                  <span>ADMET property profiling and Lipinski filter scoring</span>
-                </li>
-              </ul>
+              <div className="p-6 space-y-3">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#0b3b70] transition-colors">
+                  Molecular Docking
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  High-throughput virtual screening of small molecules, macrocycles, and peptide-protein interactions.
+                </p>
+                
+                <ul className="text-xs text-slate-600 space-y-1.5 pt-2">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                    <span>Target binding affinity calculations (AutoDock Vina, Smina)</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                    <span>Pharmacophore modeling &amp; 3D QSAR analysis</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                    <span>ADMET property profiling and Lipinski filter scoring</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div className="pt-3 border-t border-slate-100 text-[11px] font-semibold text-[#0b3b70] flex items-center justify-between">
+            <div className="px-6 py-4 border-t border-slate-100 text-[11px] font-semibold text-[#0b3b70] flex items-center justify-between">
               <span>AutoDock Vina &amp; Smina Suites</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -500,35 +535,42 @@ export const Overview: React.FC<OverviewProps> = ({
           {/* Molecular Dynamics Simulations */}
           <div 
             onClick={() => onSelectView('cro-services')}
-            className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-purple-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between space-y-4 group"
+            className="rounded-2xl bg-white border border-slate-200 hover:border-purple-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
           >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-700 group-hover:scale-110 transition-transform">
-                <Activity className="w-5 h-5" />
+            <div>
+              <div className="aspect-[4/3] w-full overflow-hidden bg-slate-900 border-b border-slate-200">
+                <img
+                  src={molecularDynamicsImg}
+                  alt="Explicit-solvent atomistic Molecular Dynamics simulation box containing a folded protein-ligand complex in water"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
-                Molecular Dynamics (MD)
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Atomistic GROMACS GPU simulations evaluating thermodynamic stability, conformational flexibility, and binding free energy.
-              </p>
+              <div className="p-6 space-y-3">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
+                  Molecular Dynamics (MD)
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Atomistic GROMACS GPU simulations evaluating thermodynamic stability, conformational flexibility, and binding free energy.
+                </p>
 
-              <ul className="text-xs text-slate-600 space-y-1.5 pt-2">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-600" />
-                  <span>100ns to 1μs explicit solvent atomistic trajectories</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-600" />
-                  <span>RMSD, RMSF, Rg, SASA &amp; hydrogen bond evolution</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-600" />
-                  <span>MM-PBSA &amp; MM-GBSA binding free energy calculation</span>
-                </li>
-              </ul>
+                <ul className="text-xs text-slate-600 space-y-1.5 pt-2">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0" />
+                    <span>100ns to 1μs explicit solvent atomistic trajectories</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0" />
+                    <span>RMSD, RMSF, Rg, SASA &amp; hydrogen bond evolution</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0" />
+                    <span>MM-PBSA &amp; MM-GBSA binding free energy calculation</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div className="pt-3 border-t border-slate-100 text-[11px] font-semibold text-purple-700 flex items-center justify-between">
+            <div className="px-6 py-4 border-t border-slate-100 text-[11px] font-semibold text-purple-700 flex items-center justify-between">
               <span>GROMACS 2024 GPU Acceleration</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -537,35 +579,42 @@ export const Overview: React.FC<OverviewProps> = ({
           {/* Next-Generation Sequencing Analysis */}
           <div 
             onClick={() => onSelectView('cro-services')}
-            className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-emerald-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between space-y-4 group"
+            className="rounded-2xl bg-white border border-slate-200 hover:border-emerald-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
           >
-            <div className="space-y-3">
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 group-hover:scale-110 transition-transform">
-                <Dna className="w-5 h-5" />
+            <div>
+              <div className="aspect-[4/3] w-full overflow-hidden bg-slate-900 border-b border-slate-200">
+                <img
+                  src={ngsAnalysisImg}
+                  alt="Next-Generation Sequencing DNA read alignment flowing into a clustered RNA-Seq differential expression heatmap"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                NGS &amp; Multi-Omics Analysis
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                End-to-end RNA-Seq, variant calling, and pathway enrichment from raw FASTQ reads to publication-grade figures.
-              </p>
+              <div className="p-6 space-y-3">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                  NGS &amp; Multi-Omics Analysis
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  End-to-end RNA-Seq, variant calling, and pathway enrichment from raw FASTQ reads to publication-grade figures.
+                </p>
 
-              <ul className="text-xs text-slate-600 space-y-1.5 pt-2">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  <span>FastQC, Trimmomatic &amp; STAR/HISAT2 reference alignments</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  <span>DESeq2 &amp; edgeR differential expression modeling</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  <span>GO term enrichment, KEGG &amp; Reactome pathway mapping</span>
-                </li>
-              </ul>
+                <ul className="text-xs text-slate-600 space-y-1.5 pt-2">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                    <span>FastQC, Trimmomatic &amp; STAR/HISAT2 reference alignments</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                    <span>DESeq2 &amp; edgeR differential expression modeling</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                    <span>GO term enrichment, KEGG &amp; Reactome pathway mapping</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div className="pt-3 border-t border-slate-100 text-[11px] font-semibold text-emerald-700 flex items-center justify-between">
+            <div className="px-6 py-4 border-t border-slate-100 text-[11px] font-semibold text-emerald-700 flex items-center justify-between">
               <span>FASTQ &rarr; DESeq2 &amp; KEGG Pathways</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -600,35 +649,47 @@ export const Overview: React.FC<OverviewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div 
             onClick={() => onSelectView('academic-writing')}
-            className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between space-y-4 group"
+            className="rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition overflow-hidden flex flex-col justify-between group"
           >
-            <div className="space-y-4">
-              <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0b3b70] group-hover:scale-110 transition-transform">
-                <BookOpen className="w-5 h-5" />
+            <div>
+              <div className="aspect-[16/9] w-full overflow-hidden bg-slate-900 border-b border-slate-200">
+                <img
+                  src={manuscriptWritingImg}
+                  alt="Indian biomedical scientist editing a two-column peer-reviewed scientific manuscript with molecular figures"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#0b3b70] transition-colors">
-                Manuscript Writing &amp; Editorial Support
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Full original research drafting, journal formatting, and peer-review revision support under strict ICMJE guidelines.
-              </p>
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#0b3b70] shrink-0">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#0b3b70] transition-colors">
+                    Manuscript Writing &amp; Editorial Support
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Full original research drafting, journal formatting, and peer-review revision support under strict ICMJE guidelines.
+                </p>
 
-              <ul className="text-xs text-slate-600 space-y-2 pt-2">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                  <span>Target journal scoping for Nature, Elsevier, Springer &amp; Wiley</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                  <span>Publication-ready vector artwork &amp; high-resolution figure compilation</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                  <span>Point-by-point reviewer response letters &amp; supplementary data proofs</span>
-                </li>
-              </ul>
+                <ul className="text-xs text-slate-600 space-y-2 pt-1">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                    <span>Target journal scoping for Nature, Elsevier, Springer &amp; Wiley</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                    <span>Publication-ready vector artwork &amp; high-resolution figure compilation</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
+                    <span>Point-by-point reviewer response letters &amp; supplementary data proofs</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div className="pt-2 text-[11px] font-semibold text-[#0b3b70] flex items-center justify-between border-t border-slate-100">
+            <div className="px-6 sm:px-8 py-4 text-[11px] font-semibold text-[#0b3b70] flex items-center justify-between border-t border-slate-100 bg-slate-50/50">
               <span>Nature, Elsevier, Springer &amp; Wiley compliance</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -636,35 +697,47 @@ export const Overview: React.FC<OverviewProps> = ({
 
           <div 
             onClick={() => onSelectView('academic-writing')}
-            className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-purple-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between space-y-4 group"
+            className="rounded-2xl bg-white border border-slate-200 hover:border-purple-500 hover:shadow-md cursor-pointer transition overflow-hidden flex flex-col justify-between group"
           >
-            <div className="space-y-4">
-              <div className="w-11 h-11 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-700 group-hover:scale-110 transition-transform">
-                <GraduationCap className="w-5 h-5" />
+            <div>
+              <div className="aspect-[16/9] w-full overflow-hidden bg-slate-900 border-b border-slate-200">
+                <img
+                  src={thesisDissertationImg}
+                  alt="Senior academic advisor and PhD researcher reviewing a bound dissertation, PRISMA review diagram, and defense slides"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
-                Thesis &amp; Dissertation Support
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Comprehensive structuring, systematic literature reviews, and quantitative results synthesis for postgraduate researchers.
-              </p>
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-700 shrink-0">
+                    <GraduationCap className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-purple-700 transition-colors">
+                    Thesis &amp; Dissertation Support
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Comprehensive structuring, systematic literature reviews, and quantitative results synthesis for postgraduate researchers.
+                </p>
 
-              <ul className="text-xs text-slate-600 space-y-2 pt-2">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-600" />
-                  <span>PRISMA 2020 compliant systematic review &amp; meta-analysis flows</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-600" />
-                  <span>Chapter-by-chapter PhD / MSc dissertation architecture</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-600" />
-                  <span>Defense slide decks and viva voce technical preparation</span>
-                </li>
-              </ul>
+                <ul className="text-xs text-slate-600 space-y-2 pt-1">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0" />
+                    <span>PRISMA 2020 compliant systematic review &amp; meta-analysis flows</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0" />
+                    <span>Chapter-by-chapter PhD / MSc dissertation architecture</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0" />
+                    <span>Defense slide decks and viva voce technical preparation</span>
+                  </li>
+                </ul>
+              </div>
             </div>
-            <div className="pt-2 text-[11px] font-semibold text-purple-700 flex items-center justify-between border-t border-slate-100">
+            <div className="px-6 sm:px-8 py-4 text-[11px] font-semibold text-purple-700 flex items-center justify-between border-t border-slate-100 bg-slate-50/50">
               <span>PRISMA systematic reviews &amp; defense slide decks</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -699,18 +772,32 @@ export const Overview: React.FC<OverviewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div 
             onClick={() => onSelectView('statistics')}
-            className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-amber-500 hover:shadow-md cursor-pointer transition space-y-4 group"
+            className="rounded-2xl bg-white border border-slate-200 hover:border-amber-500 hover:shadow-md cursor-pointer transition overflow-hidden flex flex-col justify-between group"
           >
-            <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 group-hover:scale-110 transition-transform">
-              <FileText className="w-5 h-5" />
+            <div>
+              <div className="aspect-[16/9] w-full overflow-hidden bg-slate-900 border-b border-slate-200">
+                <img
+                  src={surveyDataImg}
+                  alt="Indian biostatistician examining stacked Likert-scale bar charts, psychometric correlation matrix, and clinical survey datasets"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="p-6 sm:p-8 space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 shrink-0">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-amber-700 transition-colors">
+                    Survey Data Analysis
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Data cleaning, psychometric validation, and actionable insight extraction from academic and clinical surveys.
+                </p>
+              </div>
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-amber-700 transition-colors">
-              Survey Data Analysis
-            </h3>
-            <p className="text-xs text-slate-600 leading-normal">
-              Data cleaning, psychometric validation, and actionable insight extraction from academic and clinical surveys.
-            </p>
-            <div className="pt-2 text-[11px] font-semibold text-amber-700 flex items-center gap-1">
+            <div className="px-6 sm:px-8 py-4 text-[11px] font-semibold text-amber-700 flex items-center justify-between border-t border-slate-100 bg-slate-50/50">
               <span>Cronbach&apos;s alpha, Likert scaling &amp; MICE imputation</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -718,18 +805,32 @@ export const Overview: React.FC<OverviewProps> = ({
 
           <div 
             onClick={() => onSelectView('statistics')}
-            className="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition space-y-4 group"
+            className="rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition overflow-hidden flex flex-col justify-between group"
           >
-            <div className="w-11 h-11 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0b3b70] group-hover:scale-110 transition-transform">
-              <BarChart3 className="w-5 h-5" />
+            <div>
+              <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-200">
+                <img
+                  src={statModelingImg}
+                  alt="Advanced biostatistical modeling plots showing Kaplan-Meier survival curves, ANOVA distributions, and multivariate regressions"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="p-6 sm:p-8 space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0b3b70] shrink-0">
+                    <BarChart3 className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#0b3b70] transition-colors">
+                    Advanced Statistical Modeling
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Hypothesis testing, ANOVA, multivariate regression, and G*Power sample size calculations.
+                </p>
+              </div>
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#0b3b70] transition-colors">
-              Advanced Statistical Modeling
-            </h3>
-            <p className="text-xs text-slate-600 leading-normal">
-              Hypothesis testing, ANOVA, multivariate regression, and G*Power sample size calculations.
-            </p>
-            <div className="pt-2 text-[11px] font-semibold text-[#0b3b70] flex items-center gap-1">
+            <div className="px-6 sm:px-8 py-4 text-[11px] font-semibold text-[#0b3b70] flex items-center justify-between border-t border-slate-100 bg-slate-50/50">
               <span>ANOVA, ANCOVA, Logistic Regression, G*Power</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -739,16 +840,44 @@ export const Overview: React.FC<OverviewProps> = ({
 
       {/* 6. TRAINING & RESEARCH PROJECTS */}
       <section className="space-y-6">
-        <div>
-          <div className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">
-            Hands-on Capacity Building
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-3">
+            <div className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">
+              Hands-on Capacity Building
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight text-balance">
+              Training &amp; Research Projects
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
+              Equipping researchers, postgraduates, and industry professionals with dedicated Linux workstations, live bioinformatics mentorship, and publication-oriented project experience.
+            </p>
+            <div className="pt-2">
+              <button
+                onClick={() => onSelectView('training')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition shadow-xs"
+              >
+                <span>Explore Training Cohorts</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mt-1 leading-tight">
-            Training &amp; Research Projects
-          </h2>
-          <p className="text-sm text-slate-600 font-medium mt-1">
-            Equipping researchers with industry-standard computational tools and real project experience.
-          </p>
+
+          <div className="lg:col-span-6">
+            <figure className="h-full min-h-[220px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 flex flex-col">
+              <div className="relative flex-1 overflow-hidden bg-slate-900">
+                <img
+                  src={trainingCohortImg}
+                  alt="Senior bioinformatics mentor guiding postgraduate researchers analyzing RNA-Seq volcano plots and phylogenetic trees on Linux workstations"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-2">
+                <span className="font-medium text-slate-800">1-on-1 Guided Bioinformatics Mentorship</span>
+                <span className="text-slate-500 whitespace-nowrap">1M · 3M · 6M Cohorts</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
         {/* The Exact Table */}

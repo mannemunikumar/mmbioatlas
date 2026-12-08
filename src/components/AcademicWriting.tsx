@@ -13,6 +13,8 @@ import {
   ShieldCheck,
   Send
 } from 'lucide-react';
+import manuscriptWritingImg from '../assets/images/manuscript_writing_editorial_1796739248801.jpg';
+import thesisDissertationImg from '../assets/images/thesis_dissertation_review_1796739249442.jpg';
 
 interface AcademicWritingProps {
   onOpenConsultation?: (service: string) => void;
@@ -63,37 +65,43 @@ export const AcademicWriting: React.FC<AcademicWritingProps> = ({ onOpenConsulta
       {/* Two Core Columns: Manuscript Writing & Thesis Support */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Module 1: Manuscript Writing */}
-        <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl space-y-6 flex flex-col justify-between">
-          <div className="space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
-              <FileText className="w-6 h-6" />
+        <div className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800">
+              <img
+                src={manuscriptWritingImg}
+                alt="Indian biomedical scientist editing a two-column peer-reviewed scientific manuscript with molecular figures"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
             </div>
+            <div className="p-8 space-y-4">
+              <h3 className="text-2xl font-bold text-white">Manuscript Writing</h3>
+              <p className="text-sm text-cyan-300 font-mono">
+                Structuring, drafting, and refining research papers tailored to high-impact, peer-reviewed journals.
+              </p>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                We translate experimental outcomes, in silico docking tables, and multi-omic pipelines into compelling scientific narratives that survive peer review scrutiny.
+              </p>
 
-            <h3 className="text-2xl font-bold text-white">Manuscript Writing</h3>
-            <p className="text-sm text-cyan-300 font-mono">
-              Structuring, drafting, and refining research papers tailored to high-impact, peer-reviewed journals.
-            </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              We translate experimental outcomes, in silico docking tables, and multi-omic pipelines into compelling scientific narratives that survive peer review scrutiny.
-            </p>
-
-            <ul className="space-y-2.5 pt-2 text-xs text-slate-300">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                <span><strong>Target Journal Alignment:</strong> Formatting references, abstract limits, and figure resolutions according to Elsevier, Springer Nature, Wiley, and IEEE styles.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                <span><strong>Methods &amp; Supplementary Data:</strong> Replicable computational protocols with exact command lines, parameters, and random seeds.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-                <span><strong>Peer Review Rebuttal Support:</strong> Point-by-point author rebuttal letters addressing reviewer concerns with updated statistical evaluations.</span>
-              </li>
-            </ul>
+              <ul className="space-y-2.5 pt-2 text-xs text-slate-300">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <span><strong>Target Journal Alignment:</strong> Formatting references, abstract limits, and figure resolutions according to Elsevier, Springer Nature, Wiley, and IEEE styles.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <span><strong>Methods &amp; Supplementary Data:</strong> Replicable computational protocols with exact command lines, parameters, and random seeds.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <span><strong>Peer Review Rebuttal Support:</strong> Point-by-point author rebuttal letters addressing reviewer concerns with updated statistical evaluations.</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-800">
+          <div className="px-8 py-6 border-t border-slate-800">
             <button
               onClick={() => onOpenConsultation && onOpenConsultation('manuscript')}
               className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-blue-300 text-xs font-mono font-semibold flex items-center justify-center gap-2 transition"
@@ -105,37 +113,43 @@ export const AcademicWriting: React.FC<AcademicWritingProps> = ({ onOpenConsulta
         </div>
 
         {/* Module 2: Thesis & Dissertation Support */}
-        <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl space-y-6 flex flex-col justify-between">
-          <div className="space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
-              <GraduationCap className="w-6 h-6" />
+        <div className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800">
+              <img
+                src={thesisDissertationImg}
+                alt="Senior academic advisor and PhD researcher reviewing a bound dissertation, PRISMA review diagram, and defense slides"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
             </div>
+            <div className="p-8 space-y-4">
+              <h3 className="text-2xl font-bold text-white">Thesis &amp; Dissertation Support</h3>
+              <p className="text-sm text-purple-300 font-mono">
+                Comprehensive structuring, literature review drafting, and results interpretation for Master’s and Ph.D. scholars.
+              </p>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Navigating university formatting guidelines, exhaustive state-of-the-art literature syntheses, and synthesis of interdisciplinary multi-omic research chapters.
+              </p>
 
-            <h3 className="text-2xl font-bold text-white">Thesis &amp; Dissertation Support</h3>
-            <p className="text-sm text-purple-300 font-mono">
-              Comprehensive structuring, literature review drafting, and results interpretation for Master’s and Ph.D. scholars.
-            </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Navigating university formatting guidelines, exhaustive state-of-the-art literature syntheses, and synthesis of interdisciplinary multi-omic research chapters.
-            </p>
-
-            <ul className="space-y-2.5 pt-2 text-xs text-slate-300">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                <span><strong>Exhaustive Literature Reviews:</strong> Systematic PRISMA-compliant search queries across PubMed, Scopus, and Web of Science.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                <span><strong>Results &amp; Discussion Synthesis:</strong> Connecting wet-lab or in silico data directly to foundational biochemical mechanisms.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                <span><strong>Defense Preparation:</strong> Defense presentation slide decks, viva-voce mock defense questions, and chapter synopsis summaries.</span>
-              </li>
-            </ul>
+              <ul className="space-y-2.5 pt-2 text-xs text-slate-300">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                  <span><strong>Exhaustive Literature Reviews:</strong> Systematic PRISMA-compliant search queries across PubMed, Scopus, and Web of Science.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                  <span><strong>Results &amp; Discussion Synthesis:</strong> Connecting wet-lab or in silico data directly to foundational biochemical mechanisms.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                  <span><strong>Defense Preparation:</strong> Defense presentation slide decks, viva-voce mock defense questions, and chapter synopsis summaries.</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-800">
+          <div className="px-8 py-6 border-t border-slate-800">
             <button
               onClick={() => onOpenConsultation && onOpenConsultation('thesis')}
               className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 text-xs font-mono font-semibold flex items-center justify-center gap-2 transition"

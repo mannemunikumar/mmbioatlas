@@ -79,7 +79,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { AtlasView } from '../types';
-import { LEADERSHIP_CONTACT } from '../data/organizationData';
+import { LEADERSHIP_CONTACT, CO_FOUNDER_CONTACT } from '../data/organizationData';
 import { 
   dispatchInquiry, 
   INQUIRY_RECIPIENT_EMAILS, 
@@ -383,6 +383,49 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               <Mail className="w-4 h-4 text-sky-400 shrink-0" />
               <span className="hidden sm:inline font-mono">{LEADERSHIP_CONTACT.email}</span>
               <span className="sm:hidden">Email Director</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Co-Founder Leadership Row */}
+        <div className="relative z-10 mt-6 pt-6 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-teal-500 via-cyan-500 to-blue-500 p-0.5 shadow-md shrink-0">
+              <div className="w-full h-full rounded-2xl bg-[#071d33] flex items-center justify-center text-teal-300">
+                <Award className="w-7 h-7" />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-md bg-teal-500/20 text-teal-200 text-[11px] font-mono font-semibold border border-teal-400/30">
+                  {CO_FOUNDER_CONTACT.designation}
+                </span>
+                <span className="text-slate-400 text-xs hidden sm:inline">•</span>
+                <span className="text-xs text-slate-300 font-sans">{CO_FOUNDER_CONTACT.affiliation}</span>
+              </div>
+
+              <h3 className="text-lg sm:text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
+                <span>{CO_FOUNDER_CONTACT.name}</span>
+                <span className="text-sm font-medium text-teal-300 font-mono">
+                  {CO_FOUNDER_CONTACT.credentials}
+                </span>
+              </h3>
+
+              <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+                {CO_FOUNDER_CONTACT.bio}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+            <a
+              href={`mailto:${CO_FOUNDER_CONTACT.mailtoRecipients}?subject=Operations%20%26%20Program%20Inquiry%20to%20Mrs.%20Munidivya`}
+              className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/20 transition backdrop-blur-xs"
+              title={`Official Email: ${CO_FOUNDER_CONTACT.email}`}
+            >
+              <Mail className="w-4 h-4 text-teal-300 shrink-0" />
+              <span className="font-mono">{CO_FOUNDER_CONTACT.email}</span>
             </a>
           </div>
         </div>

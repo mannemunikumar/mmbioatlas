@@ -16,6 +16,9 @@ import {
   Sparkles,
   ArrowRight
 } from 'lucide-react';
+import molecularDockingImg from '../assets/images/molecular_docking_3d_1796738001844.jpg';
+import molecularDynamicsImg from '../assets/images/molecular_dynamics_md_1796738670883.jpg';
+import ngsAnalysisImg from '../assets/images/ngs_genomics_analysis_1796738672302.jpg';
 
 interface CroServicesProps {
   onOpenConsultation?: (service: string) => void;
@@ -51,29 +54,68 @@ export const CroServices: React.FC<CroServicesProps> = ({ onOpenConsultation, on
     <div className="space-y-12">
       {/* Section Header */}
       <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950/40 p-8 sm:p-10 shadow-2xl">
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-medium">
-            <Cpu className="w-3.5 h-3.5" />
-            <span>Core Computational Pipeline</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Contract Research Organization (CRO) &amp; Bioinformatics
-          </h1>
-          <p className="text-base text-cyan-200/90 font-medium italic">
-            The core computational pipeline accelerates drug discovery and genomic insights.
-          </p>
-          <p className="text-sm text-slate-400 leading-relaxed">
-            From high-throughput in silico virtual screening and nanosecond-scale atomistic simulations to raw sequencing reads processing, we deliver robust, publication-grade computational biology intelligence.
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-medium w-fit">
+              <Cpu className="w-3.5 h-3.5" />
+              <span>Core Computational Pipeline</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance">
+              Contract Research Organization (CRO) &amp; Bioinformatics
+            </h1>
+            <p className="text-base text-cyan-200/90 font-medium italic">
+              The core computational pipeline accelerates drug discovery and genomic insights.
+            </p>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              From high-throughput in silico virtual screening and nanosecond-scale atomistic simulations to raw sequencing reads processing, we deliver robust, publication-grade computational biology intelligence.
+            </p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => onOpenConsultation && onOpenConsultation('cro')}
-              className="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-xs font-mono flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition"
-            >
-              <span>Request CRO Service Quote</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => onOpenConsultation && onOpenConsultation('cro')}
+                className="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-xs font-mono flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition"
+              >
+                <span>Request CRO Service Quote</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <figure className="h-full min-h-[240px] rounded-xl overflow-hidden border border-slate-700/80 bg-slate-950 flex flex-col">
+              <div className="flex-1 overflow-hidden bg-slate-950">
+                <img
+                  src={
+                    activeTab === 'docking'
+                      ? molecularDockingImg
+                      : activeTab === 'md'
+                        ? molecularDynamicsImg
+                        : ngsAnalysisImg
+                  }
+                  alt={
+                    activeTab === 'docking'
+                      ? '3D protein-ligand molecular docking active binding site visualization'
+                      : activeTab === 'md'
+                        ? 'Explicit-solvent atomistic Molecular Dynamics simulation water box'
+                        : 'Next-Generation Sequencing read alignment and RNA-Seq expression heatmap'
+                  }
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="px-4 py-2.5 bg-slate-950/95 border-t border-slate-800 text-xs text-slate-300 flex items-center justify-between gap-2">
+                <span className="font-medium text-white">
+                  {activeTab === 'docking'
+                    ? 'Molecular Docking & Virtual Screening'
+                    : activeTab === 'md'
+                      ? 'Explicit-Solvent GROMACS MD Box'
+                      : 'NGS Read Alignment & RNA-Seq Matrix'}
+                </span>
+                <span className="text-cyan-400 font-mono whitespace-nowrap">
+                  {activeTab === 'docking' ? 'AutoDock Vina' : activeTab === 'md' ? '100 ns – 1 μs' : 'STAR · DESeq2'}
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>

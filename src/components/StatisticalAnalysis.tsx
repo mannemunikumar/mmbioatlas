@@ -13,6 +13,8 @@ import {
   FileSpreadsheet,
   Check
 } from 'lucide-react';
+import surveyDataImg from '../assets/images/survey_data_analytics_1796739250667.jpg';
+import statModelingImg from '../assets/images/statistical_modeling_visual_1796739250323.jpg';
 
 interface StatisticalAnalysisProps {
   onOpenConsultation?: (service: string) => void;
@@ -63,37 +65,43 @@ export const StatisticalAnalysis: React.FC<StatisticalAnalysisProps> = ({ onOpen
       {/* Two Core Pillars: Survey Data Analysis & Advanced Statistical Modeling */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Pillar 1: Survey Data Analysis */}
-        <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl space-y-6 flex flex-col justify-between">
-          <div className="space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <FileSpreadsheet className="w-6 h-6" />
+        <div className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800">
+              <img
+                src={surveyDataImg}
+                alt="Indian biostatistician examining stacked Likert-scale bar charts, psychometric correlation matrix, and clinical survey datasets"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
             </div>
+            <div className="p-8 space-y-4">
+              <h3 className="text-2xl font-bold text-white">Survey Data Analysis</h3>
+              <p className="text-sm text-amber-300 font-mono">
+                Processing, cleaning, and extracting actionable insights from large-scale academic, clinical, or market surveys.
+              </p>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                We handle complex survey datasets from REDCap, Qualtrics, Google Forms, and epidemiological questionnaires with strict validation.
+              </p>
 
-            <h3 className="text-2xl font-bold text-white">Survey Data Analysis</h3>
-            <p className="text-sm text-amber-300 font-mono">
-              Processing, cleaning, and extracting actionable insights from large-scale academic, clinical, or market surveys.
-            </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              We handle complex survey datasets from REDCap, Qualtrics, Google Forms, and epidemiological questionnaires with strict validation.
-            </p>
-
-            <ul className="space-y-2.5 pt-2 text-xs text-slate-300">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span><strong>Data Cleansing &amp; Imputation:</strong> Handling missing data through MICE (Multiple Imputation by Chained Equations) and outlier detection.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span><strong>Scale Reliability &amp; Validity:</strong> Cronbach’s alpha, McDonald’s omega, Exploratory Factor Analysis (EFA), and Confirmatory Factor Analysis (CFA).</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span><strong>Cross-Tabulations &amp; Non-Parametrics:</strong> Chi-square tests of independence, Mann-Whitney U, and Kruskal-Wallis analyses for Likert responses.</span>
-              </li>
-            </ul>
+              <ul className="space-y-2.5 pt-2 text-xs text-slate-300">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <span><strong>Data Cleansing &amp; Imputation:</strong> Handling missing data through MICE (Multiple Imputation by Chained Equations) and outlier detection.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <span><strong>Scale Reliability &amp; Validity:</strong> Cronbach’s alpha, McDonald’s omega, Exploratory Factor Analysis (EFA), and Confirmatory Factor Analysis (CFA).</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <span><strong>Cross-Tabulations &amp; Non-Parametrics:</strong> Chi-square tests of independence, Mann-Whitney U, and Kruskal-Wallis analyses for Likert responses.</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-800">
+          <div className="px-8 py-6 border-t border-slate-800">
             <button
               onClick={() => onOpenConsultation && onOpenConsultation('survey')}
               className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-mono font-semibold flex items-center justify-center gap-2 transition"
@@ -105,37 +113,43 @@ export const StatisticalAnalysis: React.FC<StatisticalAnalysisProps> = ({ onOpen
         </div>
 
         {/* Pillar 2: Advanced Statistical Modeling */}
-        <div className="p-8 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl space-y-6 flex flex-col justify-between">
-          <div className="space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-              <TrendingUp className="w-6 h-6" />
+        <div className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition shadow-xl overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950 border-b border-slate-800">
+              <img
+                src={statModelingImg}
+                alt="Advanced biostatistical modeling plots showing Kaplan-Meier survival curves, ANOVA distributions, and multivariate regressions"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
             </div>
+            <div className="p-8 space-y-4">
+              <h3 className="text-2xl font-bold text-white">Advanced Statistical Modeling</h3>
+              <p className="text-sm text-cyan-300 font-mono">
+                Hypothesis testing, regression models, ANOVA, and multivariate data analysis to ensure scientific and mathematical rigor.
+              </p>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                We design statistical architectures that prevent Type I/II errors, verify normality assumptions, and control for confounding covariates.
+              </p>
 
-            <h3 className="text-2xl font-bold text-white">Advanced Statistical Modeling</h3>
-            <p className="text-sm text-cyan-300 font-mono">
-              Hypothesis testing, regression models, ANOVA, and multivariate data analysis to ensure scientific and mathematical rigor.
-            </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              We design statistical architectures that prevent Type I/II errors, verify normality assumptions, and control for confounding covariates.
-            </p>
-
-            <ul className="space-y-2.5 pt-2 text-xs text-slate-300">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span><strong>Inferential Hypothesis Testing:</strong> One-way, Two-way, and Repeated Measures ANOVA, ANCOVA, and post-hoc Tukey/Bonferroni corrections.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span><strong>Multivariate Regressions:</strong> Linear, logistic (binary &amp; multinomial), Cox proportional hazards survival modeling, and mixed-effects models.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                <span><strong>Sample Size &amp; Power Calculation:</strong> G*Power a priori sample size estimation for IRB/ethics approvals and grant applications.</span>
-              </li>
-            </ul>
+              <ul className="space-y-2.5 pt-2 text-xs text-slate-300">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                  <span><strong>Inferential Hypothesis Testing:</strong> One-way, Two-way, and Repeated Measures ANOVA, ANCOVA, and post-hoc Tukey/Bonferroni corrections.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                  <span><strong>Multivariate Regressions:</strong> Linear, logistic (binary &amp; multinomial), Cox proportional hazards survival modeling, and mixed-effects models.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                  <span><strong>Sample Size &amp; Power Calculation:</strong> G*Power a priori sample size estimation for IRB/ethics approvals and grant applications.</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="pt-6 border-t border-slate-800">
+          <div className="px-8 py-6 border-t border-slate-800">
             <button
               onClick={() => onOpenConsultation && onOpenConsultation('modeling')}
               className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-mono font-semibold flex items-center justify-center gap-2 transition"
