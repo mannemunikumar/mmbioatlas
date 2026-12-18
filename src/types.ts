@@ -2,6 +2,7 @@ export type AtlasView =
   | 'overview' 
   | 'about'
   | 'services'
+  | 'publications'
   | 'research'
   | 'rd'
   | 'projects'

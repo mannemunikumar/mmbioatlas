@@ -119,10 +119,18 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
               </li>
               <li>
                 <button
+                  onClick={() => onSelectView('publications')}
+                  className="hover:text-sky-300 transition text-left"
+                >
+                  Publications
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onSelectView('research')}
                   className="hover:text-sky-300 transition text-left"
                 >
-                  Publications &amp; Grants
+                  Research &amp; Grants
                 </button>
               </li>
               <li>

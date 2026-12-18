@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { Overview } from './components/Overview';
 import { AboutMission } from './components/AboutMission';
 import { ServicesHub } from './components/ServicesHub';
+import { PublicationsPage } from './components/PublicationsPage';
 import { ResearchPage } from './components/ResearchPage';
 import { RdPage } from './components/RdPage';
 import { ProjectsPage } from './components/ProjectsPage';
@@ -104,6 +105,13 @@ export default function App() {
 
         {currentView === 'services' && (
           <ServicesHub
+            onSelectView={handleNavigateWithDetail}
+            onOpenConsultation={handleOpenConsultation}
+          />
+        )}
+
+        {currentView === 'publications' && (
+          <PublicationsPage
             onSelectView={handleNavigateWithDetail}
             onOpenConsultation={handleOpenConsultation}
           />
