@@ -142,9 +142,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
           {/* Brand Logo */}
-          <div 
+          <button
+            type="button"
             onClick={() => onSelectView('overview')}
-            className="cursor-pointer group py-1 shrink-0 flex items-center"
+            aria-label="M & M BioATLAS Home"
+            className="cursor-pointer group py-1 shrink-0 flex items-center bg-transparent border-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b3b70] rounded-lg"
             id="brand-logo-button"
           >
             <img
@@ -153,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               referrerPolicy="no-referrer"
               className="h-14 sm:h-[68px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
             />
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center justify-end gap-1 xl:gap-1.5 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200/80 shadow-xs ml-auto">

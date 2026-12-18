@@ -12,8 +12,9 @@ import {
   BarChart3,
   GraduationCap
 } from 'lucide-react';
-import { GENES_DATABASE, ORGAN_SYSTEMS, MICROBIAL_TAXA, BIOATLAS_DATASETS } from '../data/mockAtlasData';
-import { TRAINING_PROGRAMS } from '../data/websiteContent';
+import { GENES_DATABASE, ORGAN_SYSTEMS } from '../data/mockAtlasData';
+import publicationsRaw from '../data/publications.json';
+import { PublicationsJsonShape, filterAndSortPublications } from '../utils/publicationUtils';
 import { AtlasView } from '../types';
 
 interface SearchModalProps {
@@ -49,7 +50,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   // Service & Page options
   const serviceOptions: { title: string; category: string; view: AtlasView; keywords: string[] }[] = [
     { title: 'Services Hub & Directory', category: 'Services', view: 'services', keywords: ['service', 'directory', 'hub', 'contract', 'research', 'capabilities'] },
-    { title: 'Scientific Research & Publications', category: 'Research', view: 'research', keywords: ['research', 'publication', 'paper', 'journal', 'q1', 'theme', 'grant', 'mou'] },
+    { title: 'Peer-Reviewed Publications Directory', category: 'Publications', view: 'publications', keywords: ['publications', 'papers', 'bibliography', 'articles', 'reviews', 'citations', 'doi', 'scholar'] },
+    { title: 'Scientific Research & Grants', category: 'Research', view: 'research', keywords: ['research', 'theme', 'grant', 'mou'] },
     { title: 'R&D Division & HPC Cluster', category: 'R&D', view: 'rd', keywords: ['r&d', 'rd', 'pipeline', 'hpc', 'gpu', 'algorithm', 'hardware', 'speedup'] },
     { title: 'Client Projects & Case Studies', category: 'Projects', view: 'projects', keywords: ['project', 'portfolio', 'case study', 'client', 'drug discovery', 'exome'] },
     { title: 'Training & Fellowship Programs', category: 'Training', view: 'training', keywords: ['training', 'internship', 'fellowship', 'workshop', 'mentorship', 'course'] },
@@ -91,6 +93,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       )
     : ORGAN_SYSTEMS.slice(0, 2);
 
+  const allPublications = (publicationsRaw as PublicationsJsonShape).publications || [];
+  const matchingPublications = cleanQuery
+    ? filterAndSortPublications(allPublications, { searchQuery: cleanQuery }).slice(0, 4)
+    : allPublications.filter((p) => p.featured).slice(0, 3);
+
   return (
     <div
       id="atlas-search-modal"
@@ -98,6 +105,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Global BioATLAS Search"
         className="w-full max-w-2xl bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -115,7 +125,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           />
           {query && (
             <button
+              type="button"
               onClick={() => setQuery('')}
+              aria-label="Clear search query"
               className="text-slate-400 hover:text-white mr-2 p-1"
             >
               <X className="w-4 h-4" />
@@ -158,6 +170,51 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     </div>
                     <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
                   </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Publications Section */}
+          {matchingPublications.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                <span className="flex items-center gap-1.5 text-teal-400">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Peer-Reviewed Publications ({matchingPublications.length})</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate('publications');
+                    onClose();
+                  }}
+                  className="text-[10px] text-teal-300 hover:underline cursor-pointer"
+                >
+                  Open Full Directory
+                </button>
+              </div>
+              <div className="space-y-1.5">
+                {matchingPublications.map((pub) => (
+                  <button
+                    key={pub.id}
+                    type="button"
+                    onClick={() => {
+                      onNavigate('publications');
+                      onClose();
+                    }}
+                    className="w-full text-left flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-teal-500/40 cursor-pointer transition group"
+                  >
+                    <div className="min-w-0 pr-3">
+                      <div className="text-xs font-semibold text-white group-hover:text-teal-300 line-clamp-1">
+                        {pub.title}
+                      </div>
+                      <div className="text-[10px] text-slate-400 font-mono mt-0.5 truncate">
+                        {pub.journal_or_book || pub.type} · {pub.year || '—'}
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-teal-400 group-hover:translate-x-1 transition-all shrink-0" />
+                  </button>
                 ))}
               </div>
             </div>

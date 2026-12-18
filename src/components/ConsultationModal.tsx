@@ -101,6 +101,15 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       setCategory(initialServiceCategory);
     }
   }, [initialServiceCategory]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [institution, setInstitution] = useState('');
@@ -243,13 +252,21 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-      <div 
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="consultation-modal-title"
         className="relative w-full max-w-xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-6 sm:p-8 text-slate-100 overflow-hidden max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Close consultation modal"
           className="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
         >
           <X className="w-5 h-5" />
@@ -284,7 +301,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             </div>
 
             <div className="space-y-1">
-              <h2 className="text-2xl font-bold text-white">Thank you! Inquiry Saved</h2>
+              <h2 id="consultation-modal-title" className="text-2xl font-bold text-white">Thank you! Inquiry Saved</h2>
               <p className="text-xs text-slate-300 max-w-md mx-auto leading-relaxed">
                 {successMessage || 'Your inquiry has been logged in Google Sheets and routed directly to the scientific leadership desk at M & M BioATLAS.'}
               </p>
@@ -394,7 +411,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Google Sheets &amp; Drive Enabled</span>
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
+              <h2 id="consultation-modal-title" className="text-xl sm:text-2xl font-bold text-white mt-1">
                 Project Consultation &amp; Enrollment
               </h2>
               <p className="text-xs text-slate-400 mt-1">
