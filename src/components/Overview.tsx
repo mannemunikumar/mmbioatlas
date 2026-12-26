@@ -40,6 +40,7 @@ import {
 import { ACHIEVEMENTS_LIST } from '../data/achievementsData';
 import { HighResAnimatedDna } from './HighResAnimatedDna';
 import { ScientificVisual } from './ScientificVisuals';
+import { getViewPath, handleViewLinkClick } from '../utils/navigation';
 import researchLabImg from '../assets/images/bioinformatics_research_lab_1796737899137.jpg';
 import molecularDockingImg from '../assets/images/molecular_docking_3d_1796738001844.jpg';
 import molecularDynamicsImg from '../assets/images/molecular_dynamics_md_1796738670883.jpg';
@@ -100,14 +101,15 @@ export const Overview: React.FC<OverviewProps> = ({
 
             {/* Calls to Action */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
+              <a
                 id="hero-explore-services"
-                onClick={() => onSelectView('services')}
+                href={getViewPath('services')}
+                onClick={(e) => handleViewLinkClick(e, 'services', onSelectView)}
                 className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0b3b70] hover:bg-[#082e59] text-white font-semibold text-sm transition shadow-md shadow-blue-900/15 active:scale-95"
               >
                 <span>Explore Services</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
               <a
                 id="hero-download-brochure"
                 href="/assets/aistudio/MM_BioATLAS_Brochure_547003b6.pdf"
@@ -143,71 +145,77 @@ export const Overview: React.FC<OverviewProps> = ({
           Explore Divisions &amp; Scientific Resources:
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <button
-            onClick={() => onSelectView('services')}
-            className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
+          <a
+            href={getViewPath('services')}
+            onClick={(e) => handleViewLinkClick(e, 'services', onSelectView)}
+            className="block p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
           >
             <div className="w-8 h-8 rounded-lg bg-blue-100 text-[#0b3b70] flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
               <Cpu className="w-4.5 h-4.5" />
             </div>
             <div className="text-sm sm:text-base font-bold text-slate-900 leading-tight">Services Hub</div>
             <div className="text-xs text-slate-500 mt-1">CRO &amp; Simulations</div>
-          </button>
+          </a>
 
-          <button
-            onClick={() => onSelectView('research')}
-            className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
+          <a
+            href={getViewPath('research')}
+            onClick={(e) => handleViewLinkClick(e, 'research', onSelectView)}
+            className="block p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
           >
             <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
               <BookOpen className="w-4.5 h-4.5" />
             </div>
             <div className="text-sm sm:text-base font-bold text-slate-900 leading-tight">Publications</div>
             <div className="text-xs text-slate-500 mt-1">Q1 Papers &amp; Grants</div>
-          </button>
+          </a>
 
-          <button
-            onClick={() => onSelectView('rd')}
-            className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
+          <a
+            href={getViewPath('rd')}
+            onClick={(e) => handleViewLinkClick(e, 'rd', onSelectView)}
+            className="block p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
           >
             <div className="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-800 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
               <Layers className="w-4.5 h-4.5" />
             </div>
             <div className="text-sm sm:text-base font-bold text-slate-900 leading-tight">R&amp;D Division</div>
             <div className="text-xs text-slate-500 mt-1">HPC &amp; Pipelines</div>
-          </button>
+          </a>
 
-          <button
-            onClick={() => onSelectView('projects')}
-            className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
+          <a
+            href={getViewPath('projects')}
+            onClick={(e) => handleViewLinkClick(e, 'projects', onSelectView)}
+            className="block p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
           >
             <div className="w-8 h-8 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
               <CheckCircle2 className="w-4.5 h-4.5" />
             </div>
             <div className="text-sm sm:text-base font-bold text-slate-900 leading-tight">Projects</div>
             <div className="text-xs text-slate-500 mt-1">Client Portfolios</div>
-          </button>
+          </a>
 
-          <button
-            onClick={() => onSelectView('training')}
-            className="p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
+          <a
+            href={getViewPath('training')}
+            onClick={(e) => handleViewLinkClick(e, 'training', onSelectView)}
+            className="block p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 transition text-left group"
           >
             <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
               <GraduationCap className="w-4.5 h-4.5" />
             </div>
             <div className="text-sm sm:text-base font-bold text-slate-900 leading-tight">Training</div>
             <div className="text-xs text-slate-500 mt-1">1M, 3M &amp; 6M Cohorts</div>
-          </button>
+          </a>
 
-          <button
-            onClick={() => onSelectView('contact')}
-            className="p-3.5 rounded-xl bg-blue-50/60 hover:bg-blue-100/70 border border-blue-200 hover:border-blue-400 transition text-left group"
+          <a
+            href={getViewPath('contact')}
+            onClick={(e) => handleViewLinkClick(e, 'contact', onSelectView)}
+            className="block p-3.5 rounded-xl bg-blue-50/60 hover:bg-blue-100/70 border border-blue-200 hover:border-blue-400 transition text-left group"
           >
             <div className="w-8 h-8 rounded-lg bg-[#0b3b70] text-white flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
               <ArrowRight className="w-4.5 h-4.5" />
             </div>
             <div className="text-sm sm:text-base font-bold text-[#0b3b70] leading-tight">Contact Us</div>
             <div className="text-xs text-blue-700/80 mt-1">Submit Scoping Spec</div>
-          </button>
+          </a>
         </div>
       </section>
 
@@ -328,13 +336,14 @@ export const Overview: React.FC<OverviewProps> = ({
               Operational excellence built on precision, reproducibility, integrity, scientific rigor, and mentorship.
             </p>
           </div>
-          <button
-            onClick={() => onSelectView('about')}
+          <a
+            href={getViewPath('about')}
+            onClick={(e) => handleViewLinkClick(e, 'about', onSelectView)}
             className="text-xs font-semibold text-[#0b3b70] hover:text-blue-900 flex items-center gap-1 shrink-0 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200"
           >
             <span>View Full Values &amp; CSR</span>
             <ChevronRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -390,9 +399,10 @@ export const Overview: React.FC<OverviewProps> = ({
         {/* 4 Featured Activity Bento Cards on Home Page */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {ORGANIZATIONAL_ACTIVITIES.slice(0, 4).map((act) => (
-            <div
+            <a
               key={act.id}
-              onClick={() => onSelectView('about')}
+              href={getViewPath('about')}
+              onClick={(e) => handleViewLinkClick(e, 'about', onSelectView)}
               className="rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
             >
               <div>
@@ -428,16 +438,17 @@ export const Overview: React.FC<OverviewProps> = ({
                 <span>View Scope</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
               </div>
-            </div>
+            </a>
           ))}
         </div>
 
         {/* Secondary 4 Activities Preview Row (Training, Alliances, CSR, Quality) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {ORGANIZATIONAL_ACTIVITIES.slice(4, 8).map((act) => (
-            <div
+            <a
               key={act.id}
-              onClick={() => onSelectView('about')}
+              href={getViewPath('about')}
+              onClick={(e) => handleViewLinkClick(e, 'about', onSelectView)}
               className="rounded-2xl bg-slate-50/90 border border-slate-200/90 hover:bg-white hover:border-blue-400 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
             >
               <div>
@@ -473,7 +484,7 @@ export const Overview: React.FC<OverviewProps> = ({
                 <span>View Scope</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -493,8 +504,9 @@ export const Overview: React.FC<OverviewProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Molecular Docking */}
-          <div 
-            onClick={() => onSelectView('cro-services')}
+          <a
+            href={getViewPath('cro-services')}
+            onClick={(e) => handleViewLinkClick(e, 'cro-services', onSelectView)}
             className="rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
           >
             <div>
@@ -534,11 +546,12 @@ export const Overview: React.FC<OverviewProps> = ({
               <span>AutoDock Vina &amp; Smina Suites</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </a>
 
           {/* Molecular Dynamics Simulations */}
-          <div 
-            onClick={() => onSelectView('cro-services')}
+          <a
+            href={getViewPath('cro-services')}
+            onClick={(e) => handleViewLinkClick(e, 'cro-services', onSelectView)}
             className="rounded-2xl bg-white border border-slate-200 hover:border-purple-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
           >
             <div>
@@ -578,11 +591,12 @@ export const Overview: React.FC<OverviewProps> = ({
               <span>GROMACS 2024 GPU Acceleration</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </a>
 
           {/* Next-Generation Sequencing Analysis */}
-          <div 
-            onClick={() => onSelectView('cro-services')}
+          <a
+            href={getViewPath('cro-services')}
+            onClick={(e) => handleViewLinkClick(e, 'cro-services', onSelectView)}
             className="rounded-2xl bg-white border border-slate-200 hover:border-emerald-500 hover:shadow-md cursor-pointer transition flex flex-col justify-between overflow-hidden group"
           >
             <div>
@@ -622,7 +636,7 @@ export const Overview: React.FC<OverviewProps> = ({
               <span>FASTQ &rarr; DESeq2 &amp; KEGG Pathways</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </a>
         </div>
       </section>
 
@@ -641,18 +655,20 @@ export const Overview: React.FC<OverviewProps> = ({
             </p>
           </div>
 
-          <button
-            onClick={() => onSelectView('academic-writing')}
+          <a
+            href={getViewPath('academic-writing')}
+            onClick={(e) => handleViewLinkClick(e, 'academic-writing', onSelectView)}
             className="text-xs font-semibold text-[#0b3b70] hover:text-blue-900 flex items-center gap-1 shrink-0 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200 hover:bg-blue-100/70 transition"
           >
             <span>View Manuscript Guidelines</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div 
-            onClick={() => onSelectView('academic-writing')}
+          <a
+            href={getViewPath('academic-writing')}
+            onClick={(e) => handleViewLinkClick(e, 'academic-writing', onSelectView)}
             className="rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition overflow-hidden flex flex-col justify-between group"
           >
             <div>
@@ -697,10 +713,11 @@ export const Overview: React.FC<OverviewProps> = ({
               <span>Nature, Elsevier, Springer &amp; Wiley compliance</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </a>
 
-          <div 
-            onClick={() => onSelectView('academic-writing')}
+          <a
+            href={getViewPath('academic-writing')}
+            onClick={(e) => handleViewLinkClick(e, 'academic-writing', onSelectView)}
             className="rounded-2xl bg-white border border-slate-200 hover:border-purple-500 hover:shadow-md cursor-pointer transition overflow-hidden flex flex-col justify-between group"
           >
             <div>
@@ -745,7 +762,7 @@ export const Overview: React.FC<OverviewProps> = ({
               <span>PRISMA systematic reviews &amp; defense slide decks</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </a>
         </div>
       </section>
 
@@ -764,18 +781,20 @@ export const Overview: React.FC<OverviewProps> = ({
             </p>
           </div>
 
-          <button
-            onClick={() => onSelectView('statistics')}
+          <a
+            href={getViewPath('statistics')}
+            onClick={(e) => handleViewLinkClick(e, 'statistics', onSelectView)}
             className="text-xs font-semibold text-amber-700 hover:text-amber-800 flex items-center gap-1 shrink-0 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200 hover:bg-amber-100/70 transition"
           >
             <span>Launch Statistical Modeler</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div 
-            onClick={() => onSelectView('statistics')}
+          <a
+            href={getViewPath('statistics')}
+            onClick={(e) => handleViewLinkClick(e, 'statistics', onSelectView)}
             className="rounded-2xl bg-white border border-slate-200 hover:border-amber-500 hover:shadow-md cursor-pointer transition overflow-hidden flex flex-col justify-between group"
           >
             <div>
@@ -805,10 +824,11 @@ export const Overview: React.FC<OverviewProps> = ({
               <span>Cronbach&apos;s alpha, Likert scaling &amp; MICE imputation</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </a>
 
-          <div 
-            onClick={() => onSelectView('statistics')}
+          <a
+            href={getViewPath('statistics')}
+            onClick={(e) => handleViewLinkClick(e, 'statistics', onSelectView)}
             className="rounded-2xl bg-white border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer transition overflow-hidden flex flex-col justify-between group"
           >
             <div>
@@ -838,7 +858,7 @@ export const Overview: React.FC<OverviewProps> = ({
               <span>ANOVA, ANCOVA, Logistic Regression, G*Power</span>
               <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </a>
         </div>
       </section>
 
@@ -856,13 +876,14 @@ export const Overview: React.FC<OverviewProps> = ({
               Equipping researchers, postgraduates, and industry professionals with dedicated Linux workstations, live bioinformatics mentorship, and publication-oriented project experience.
             </p>
             <div className="pt-2">
-              <button
-                onClick={() => onSelectView('training')}
+              <a
+                href={getViewPath('training')}
+                onClick={(e) => handleViewLinkClick(e, 'training', onSelectView)}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition shadow-xs"
               >
                 <span>Explore Training Cohorts</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 
@@ -904,9 +925,16 @@ export const Overview: React.FC<OverviewProps> = ({
                   <td className="py-5 px-6 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       <div className={`w-2.5 h-2.5 rounded-full ${prog.highlight ? 'bg-emerald-500' : 'bg-blue-600'}`} />
-                      <strong className="text-slate-900 font-bold text-sm">
-                        {prog.length}
-                      </strong>
+                      <a
+                        href={getViewPath('training')}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleViewLinkClick(e, 'training', onSelectView);
+                        }}
+                        className="text-slate-900 font-bold text-sm hover:text-[#0b3b70] transition"
+                      >
+                        <strong>{prog.length}</strong>
+                      </a>
                       {prog.highlight && (
                         <span className="ml-2 px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
                           Recommended
@@ -950,20 +978,22 @@ export const Overview: React.FC<OverviewProps> = ({
             </p>
           </div>
 
-          <button
-            onClick={() => onSelectView('achievements')}
+          <a
+            href={getViewPath('achievements')}
+            onClick={(e) => handleViewLinkClick(e, 'achievements', onSelectView)}
             className="text-xs font-semibold text-[#0b3b70] hover:text-blue-900 flex items-center gap-1 shrink-0 bg-blue-50 px-3.5 py-2 rounded-lg border border-blue-200 hover:bg-blue-100/70 transition whitespace-nowrap"
           >
             <span>Explore All Achievements</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {ACHIEVEMENTS_LIST.filter((item) => item.featured).map((item, idx) => (
-            <div
+            <a
               key={item.id}
-              onClick={() => onSelectView('achievements')}
+              href={getViewPath('achievements')}
+              onClick={(e) => handleViewLinkClick(e, 'achievements', onSelectView)}
               className="p-6 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-sm cursor-pointer transition flex flex-col justify-between space-y-4 group"
             >
               <div className="space-y-2.5">
@@ -985,7 +1015,7 @@ export const Overview: React.FC<OverviewProps> = ({
                 <span>{item.outcomeLabel}</span>
                 <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>

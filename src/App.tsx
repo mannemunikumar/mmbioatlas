@@ -2,7 +2,15 @@ import React, { Suspense, lazy, useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { Overview } from './components/Overview';
 import { Footer } from './components/Footer';
+import { PageErrorBoundary } from './components/PageErrorBoundary';
 import { AtlasView } from './types';
+import { VALID_VIEWS as VALID_VIEWS_LIST } from './data/seo';
+import {
+  applySeoMeta,
+  getViewPath,
+  parseViewFromHash as parseLegacyHashView,
+  resolveInitialView,
+} from './utils/navigation';
 
 const AboutMission = lazy(() =>
   import('./components/AboutMission').then((m) => ({ default: m.AboutMission }))
@@ -43,21 +51,6 @@ const StatisticalAnalysis = lazy(() =>
 const TrainingPrograms = lazy(() =>
   import('./components/TrainingPrograms').then((m) => ({ default: m.TrainingPrograms }))
 );
-const UMAPViewer = lazy(() =>
-  import('./components/UMAPViewer').then((m) => ({ default: m.UMAPViewer }))
-);
-const SpatialViewer = lazy(() =>
-  import('./components/SpatialViewer').then((m) => ({ default: m.SpatialViewer }))
-);
-const OrganAtlas = lazy(() =>
-  import('./components/OrganAtlas').then((m) => ({ default: m.OrganAtlas }))
-);
-const MicrobiomeExplorer = lazy(() =>
-  import('./components/MicrobiomeExplorer').then((m) => ({ default: m.MicrobiomeExplorer }))
-);
-const DatasetRepository = lazy(() =>
-  import('./components/DatasetRepository').then((m) => ({ default: m.DatasetRepository }))
-);
 const BrandKitModal = lazy(() =>
   import('./components/BrandKitModal').then((m) => ({ default: m.BrandKitModal }))
 );
@@ -68,62 +61,70 @@ const ConsultationModal = lazy(() =>
   import('./components/ConsultationModal').then((m) => ({ default: m.ConsultationModal }))
 );
 
-const VALID_VIEWS: ReadonlySet<AtlasView> = new Set<AtlasView>([
-  'overview',
-  'about',
-  'services',
-  'publications',
-  'research',
-  'rd',
-  'projects',
-  'achievements',
-  'cro-services',
-  'academic-writing',
-  'statistics',
-  'training',
-  'careers',
-  'contact',
-  'umap',
-  'spatial',
-  'organs',
-  'microbiome',
-  'datasets',
-]);
+export const VALID_VIEWS: ReadonlySet<AtlasView> = new Set<AtlasView>(VALID_VIEWS_LIST);
 
 export function parseViewFromHash(hash: string): AtlasView {
-  const cleaned = hash.replace(/^#\/?/, '').trim().toLowerCase() as AtlasView;
-  return VALID_VIEWS.has(cleaned) ? cleaned : 'overview';
+  return parseLegacyHashView(hash) ?? 'overview';
 }
 
 export default function App() {
   const [currentView, setCurrentView] = useState<AtlasView>(() =>
-    typeof window !== 'undefined' ? parseViewFromHash(window.location.hash) : 'overview'
+    typeof window !== 'undefined'
+      ? resolveInitialView(window.location.pathname, window.location.hash).view
+      : 'overview'
   );
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isBrandKitOpen, setIsBrandKitOpen] = useState(false);
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [consultationService, setConsultationService] = useState('cro');
-  const [selectedGeneForUmap, setSelectedGeneForUmap] = useState<string>('CD3D');
-  const [selectedOrganId, setSelectedOrganId] = useState<string>('brain');
 
-  // Sync browser hash navigation (supports deep links like #publications and Back/Forward buttons)
+  // On initial mount, migrate old hash URLs like /#training to /training (setting title before replacing address)
+  // and sync History API Back/Forward navigation.
   useEffect(() => {
-    const handleHashChange = () => {
-      setCurrentView(parseViewFromHash(window.location.hash));
+    const initial = resolveInitialView(window.location.pathname, window.location.hash);
+    applySeoMeta(initial.view);
+    if (initial.fromLegacyHash) {
+      const targetPath = getViewPath(initial.view);
+      window.history.replaceState(null, '', targetPath);
+    }
+
+    const handlePopState = () => {
+      const resolved = resolveInitialView(window.location.pathname, window.location.hash);
+      applySeoMeta(resolved.view);
+      if (resolved.fromLegacyHash) {
+        window.history.replaceState(null, '', getViewPath(resolved.view));
+      }
+      setCurrentView(resolved.view);
     };
+
+    const handleHashChange = () => {
+      const hashView = parseLegacyHashView(window.location.hash);
+      if (!hashView) return;
+      applySeoMeta(hashView);
+      window.history.replaceState(null, '', getViewPath(hashView));
+      setCurrentView(hashView);
+    };
+
+    window.addEventListener('popstate', handlePopState);
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
   }, []);
 
   const navigateToView = useCallback((view: AtlasView) => {
-    setCurrentView(view);
     if (typeof window !== 'undefined') {
-      const targetHash = `#${view}`;
-      if (window.location.hash !== targetHash) {
-        window.history.pushState(null, '', targetHash);
+      // Set document title and SEO tags BEFORE updating the URL so GA4 History API tracking records the right title.
+      applySeoMeta(view);
+      const targetPath = getViewPath(view);
+      const currentUrl = `${window.location.pathname}${window.location.hash}`;
+      if (currentUrl !== targetPath) {
+        window.history.pushState(null, '', targetPath);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    setCurrentView(view);
   }, []);
 
   // Global keyboard shortcut for search (⌘K or Ctrl+K)
@@ -138,27 +139,8 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Send page_view to Google Analytics (gtag.js) on SPA view navigation
-  useEffect(() => {
-    if (typeof window !== 'undefined' && 'gtag' in window && typeof (window as unknown as { gtag: Function }).gtag === 'function') {
-      (window as unknown as { gtag: Function }).gtag('event', 'page_view', {
-        page_title: `M & M BioATLAS – ${currentView.charAt(0).toUpperCase() + currentView.slice(1)}`,
-        page_location: window.location.href,
-        page_path: `/${currentView}`,
-      });
-    }
-  }, [currentView]);
-
-  const handleNavigateWithDetail = (view: AtlasView, detailId?: string) => {
-    if (view === 'organs' && detailId) {
-      setSelectedOrganId(detailId);
-    }
+  const handleNavigateWithDetail = (view: AtlasView) => {
     navigateToView(view);
-  };
-
-  const handleNavigateToUmapWithGene = (gene: string) => {
-    setSelectedGeneForUmap(gene);
-    navigateToView('umap');
   };
 
   const handleOpenConsultation = (serviceCategory?: string) => {
@@ -181,13 +163,14 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Suspense
-          fallback={
-            <div className="py-20 text-center text-sm font-medium text-slate-500">
-              Loading section...
-            </div>
-          }
-        >
+        <PageErrorBoundary resetKey={currentView}>
+          <Suspense
+            fallback={
+              <div className="py-20 text-center text-sm font-medium text-slate-500">
+                Loading section...
+              </div>
+            }
+          >
           {currentView === 'overview' && (
             <Overview
               onSelectView={handleNavigateWithDetail}
@@ -261,7 +244,6 @@ export default function App() {
           {currentView === 'cro-services' && (
             <CroServices
               onOpenConsultation={handleOpenConsultation}
-              onNavigateToUmap={() => navigateToView('umap')}
             />
           )}
 
@@ -282,31 +264,8 @@ export default function App() {
               onOpenEnrollment={(progId) => handleOpenConsultation(progId)}
             />
           )}
-
-          {currentView === 'umap' && (
-            <UMAPViewer initialGene={selectedGeneForUmap} />
-          )}
-
-          {currentView === 'spatial' && (
-            <SpatialViewer />
-          )}
-
-          {currentView === 'organs' && (
-            <OrganAtlas
-              initialOrganId={selectedOrganId}
-              onNavigateToUmap={handleNavigateToUmapWithGene}
-              onNavigateToDataset={() => navigateToView('datasets')}
-            />
-          )}
-
-          {currentView === 'microbiome' && (
-            <MicrobiomeExplorer />
-          )}
-
-          {currentView === 'datasets' && (
-            <DatasetRepository />
-          )}
-        </Suspense>
+          </Suspense>
+        </PageErrorBoundary>
       </main>
 
       {/* Global Modals */}
@@ -316,7 +275,6 @@ export default function App() {
             isOpen={isSearchOpen}
             onClose={() => setIsSearchOpen(false)}
             onNavigate={handleNavigateWithDetail}
-            onSelectGene={(gene) => setSelectedGeneForUmap(gene)}
           />
         )}
 

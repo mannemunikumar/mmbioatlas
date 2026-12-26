@@ -20,10 +20,9 @@ import { ScientificVisual } from './ScientificVisuals';
 
 interface CroServicesProps {
   onOpenConsultation?: (service: string) => void;
-  onNavigateToUmap?: () => void;
 }
 
-export const CroServices: React.FC<CroServicesProps> = ({ onOpenConsultation, onNavigateToUmap }) => {
+export const CroServices: React.FC<CroServicesProps> = ({ onOpenConsultation }) => {
   const [activeTab, setActiveTab] = useState<'docking' | 'md' | 'ngs'>('docking');
 
   // Interactive Docking State
@@ -545,16 +544,6 @@ export const CroServices: React.FC<CroServicesProps> = ({ onOpenConsultation, on
                     <p className="text-[11px] text-slate-400">KEGG, Reactome, Gene Ontology (GO), and Hallmark gene set enrichment analysis.</p>
                   </div>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={onNavigateToUmap}
-                  className="px-4 py-2 rounded-xl bg-slate-900 border border-cyan-500/30 hover:border-cyan-400 text-cyan-300 text-xs font-mono font-medium flex items-center gap-1.5 transition"
-                >
-                  <span>Explore Single-Cell Atlas Manifold</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </button>
               </div>
             </div>
 

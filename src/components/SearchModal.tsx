@@ -12,7 +12,6 @@ import {
   BarChart3,
   GraduationCap
 } from 'lucide-react';
-import { GENES_DATABASE, ORGAN_SYSTEMS } from '../data/mockAtlasData';
 import publicationsRaw from '../data/publications.json';
 import { PublicationsJsonShape, filterAndSortPublications } from '../utils/publicationUtils';
 import { AtlasView } from '../types';
@@ -20,15 +19,13 @@ import { AtlasView } from '../types';
 interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNavigate: (view: AtlasView, detailId?: string) => void;
-  onSelectGene?: (geneSymbol: string) => void;
+  onNavigate: (view: AtlasView) => void;
 }
 
 export const SearchModal: React.FC<SearchModalProps> = ({
   isOpen,
   onClose,
   onNavigate,
-  onSelectGene,
 }) => {
   const [query, setQuery] = useState('');
 
@@ -74,25 +71,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       )
     : serviceOptions.slice(0, 3);
 
-  // Search results
-  const matchingGenes = cleanQuery
-    ? GENES_DATABASE.filter(
-        (g) =>
-          g.symbol.toLowerCase().includes(cleanQuery) ||
-          g.name.toLowerCase().includes(cleanQuery) ||
-          g.ensemblId.toLowerCase().includes(cleanQuery)
-      )
-    : GENES_DATABASE.slice(0, 3);
-
-  const matchingOrgans = cleanQuery
-    ? ORGAN_SYSTEMS.filter(
-        (o) =>
-          o.name.toLowerCase().includes(cleanQuery) ||
-          o.latinName.toLowerCase().includes(cleanQuery) ||
-          o.primaryCellTypes.some((ct) => ct.toLowerCase().includes(cleanQuery))
-      )
-    : ORGAN_SYSTEMS.slice(0, 2);
-
   const allPublications = (publicationsRaw as PublicationsJsonShape).publications || [];
   const matchingPublications = cleanQuery
     ? filterAndSortPublications(allPublications, { searchQuery: cleanQuery }).slice(0, 4)
@@ -120,7 +98,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search CRO services, docking, MD, NGS, writing, training, genes..."
+            placeholder="Search CRO services, docking, MD, NGS, writing, training, publications..."
             className="w-full bg-transparent text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none"
           />
           {query && (
@@ -219,75 +197,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               </div>
             </div>
           )}
-
-          {/* Genes Section */}
-          {matchingGenes.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
-                <span className="flex items-center gap-1.5 text-cyan-400">
-                  <Dna className="w-3.5 h-3.5" />
-                  <span>Biomarkers &amp; Reference Genes ({matchingGenes.length})</span>
-                </span>
-              </div>
-              <div className="space-y-1.5">
-                {matchingGenes.map((gene) => (
-                  <div
-                    key={gene.symbol}
-                    onClick={() => {
-                      if (onSelectGene) onSelectGene(gene.symbol);
-                      onNavigate('umap');
-                      onClose();
-                    }}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition group"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono font-bold text-cyan-400 text-sm">{gene.symbol}</span>
-                      <div className="flex flex-col">
-                        <span className="text-xs font-medium text-slate-200 group-hover:text-white line-clamp-1">{gene.name}</span>
-                        <span className="text-[10px] font-mono text-slate-500">{gene.chromosome}</span>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Organs Section */}
-          {matchingOrgans.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
-                <span className="flex items-center gap-1.5 text-rose-400">
-                  <Activity className="w-3.5 h-3.5" />
-                  <span>Organ Systems ({matchingOrgans.length})</span>
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {matchingOrgans.map((organ) => (
-                  <div
-                    key={organ.id}
-                    onClick={() => {
-                      onNavigate('organs', organ.id);
-                      onClose();
-                    }}
-                    className="p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-rose-500/40 cursor-pointer transition group"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-white group-hover:text-rose-300">{organ.name}</span>
-                      <span className="text-[10px] font-mono text-slate-400">{organ.totalCells} cells</span>
-                    </div>
-                    <div className="text-[10px] text-slate-400 mt-1 line-clamp-1">{organ.summary}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Footer */}
         <div className="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
-          <span>Search across CRO pipelines, academic writing, training, and 20,400+ genes</span>
+          <span>Search across CRO pipelines, academic writing, training, and publications</span>
           <div className="flex items-center gap-2">
             <span>M &amp; M BioATLAS Global Search</span>
           </div>

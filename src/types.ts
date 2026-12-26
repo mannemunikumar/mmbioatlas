@@ -12,12 +12,7 @@ export type AtlasView =
   | 'statistics'
   | 'training'
   | 'careers'
-  | 'contact'
-  | 'umap' 
-  | 'spatial' 
-  | 'organs' 
-  | 'microbiome' 
-  | 'datasets';
+  | 'contact';
 
 export interface TrainingProgramInfo {
   id: string;

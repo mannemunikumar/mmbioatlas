@@ -9,6 +9,7 @@ import {
   Github
 } from 'lucide-react';
 import { LEADERSHIP_CONTACT, CO_FOUNDER_CONTACT } from '../data/organizationData';
+import { getViewPath, handleViewLinkClick } from '../utils/navigation';
 
 interface FooterProps {
   onSelectView: (view: AtlasView) => void;
@@ -35,19 +36,21 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
               M &amp; M BioATLAS bridges computational biology with impactful scientific discovery. The institution provides end-to-end research support—from atomistic molecular dynamics to Q1 academic publishing—while training the next generation of computational life scientists through hands-on project cohorts.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                onClick={() => onSelectView('about')}
+              <a
+                href={getViewPath('about')}
+                onClick={(e) => handleViewLinkClick(e, 'about', onSelectView)}
                 className="text-xs text-sky-300 hover:text-white flex items-center gap-1.5 transition font-medium"
               >
                 <span>Mission &amp; Activities</span>
-              </button>
+              </a>
               <span className="text-slate-500">•</span>
-              <button
-                onClick={() => onSelectView('contact')}
+              <a
+                href={getViewPath('contact')}
+                onClick={(e) => handleViewLinkClick(e, 'contact', onSelectView)}
                 className="text-xs text-sky-300 hover:text-white flex items-center gap-1.5 transition font-medium"
               >
                 <span>Contact Us</span>
-              </button>
+              </a>
               <span className="text-slate-500">•</span>
               <a
                 href="https://www.linkedin.com/company/mmbioatlas/?viewAsMember=true"
@@ -102,92 +105,103 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  onClick={() => onSelectView('overview')}
+                <a
+                  href={getViewPath('overview')}
+                  onClick={(e) => handleViewLinkClick(e, 'overview', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Home &amp; Overview
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('services')}
+                <a
+                  href={getViewPath('services')}
+                  onClick={(e) => handleViewLinkClick(e, 'services', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Services Directory
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('publications')}
+                <a
+                  href={getViewPath('publications')}
+                  onClick={(e) => handleViewLinkClick(e, 'publications', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Publications
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('research')}
+                <a
+                  href={getViewPath('research')}
+                  onClick={(e) => handleViewLinkClick(e, 'research', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Research &amp; Grants
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('rd')}
+                <a
+                  href={getViewPath('rd')}
+                  onClick={(e) => handleViewLinkClick(e, 'rd', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   R&amp;D Division
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('projects')}
+                <a
+                  href={getViewPath('projects')}
+                  onClick={(e) => handleViewLinkClick(e, 'projects', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Projects &amp; Case Studies
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('achievements')}
+                <a
+                  href={getViewPath('achievements')}
+                  onClick={(e) => handleViewLinkClick(e, 'achievements', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Achievements &amp; Milestones
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('training')}
+                <a
+                  href={getViewPath('training')}
+                  onClick={(e) => handleViewLinkClick(e, 'training', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Training &amp; Fellowships
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('careers')}
+                <a
+                  href={getViewPath('careers')}
+                  onClick={(e) => handleViewLinkClick(e, 'careers', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Careers
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('contact')}
+                <a
+                  href={getViewPath('contact')}
+                  onClick={(e) => handleViewLinkClick(e, 'contact', onSelectView)}
                   className="hover:text-sky-300 transition text-left text-sky-300 font-semibold"
                 >
                   Contact Us
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('contact')}
+                <a
+                  href={getViewPath('contact')}
+                  onClick={(e) => handleViewLinkClick(e, 'contact', onSelectView)}
                   className="hover:text-sky-300 transition text-left text-cyan-300"
                 >
                   User Feedback &amp; Reviews
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -199,52 +213,49 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  onClick={() => onSelectView('cro-services')}
+                <a
+                  href={getViewPath('cro-services')}
+                  onClick={(e) => handleViewLinkClick(e, 'cro-services', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Molecular Docking (AutoDock)
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('cro-services')}
+                <a
+                  href={getViewPath('cro-services')}
+                  onClick={(e) => handleViewLinkClick(e, 'cro-services', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Molecular Dynamics (GROMACS)
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('cro-services')}
+                <a
+                  href={getViewPath('cro-services')}
+                  onClick={(e) => handleViewLinkClick(e, 'cro-services', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Next-Gen Sequencing (RNA-Seq)
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('academic-writing')}
+                <a
+                  href={getViewPath('academic-writing')}
+                  onClick={(e) => handleViewLinkClick(e, 'academic-writing', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Manuscript &amp; Thesis Writing
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectView('statistics')}
+                <a
+                  href={getViewPath('statistics')}
+                  onClick={(e) => handleViewLinkClick(e, 'statistics', onSelectView)}
                   className="hover:text-sky-300 transition text-left"
                 >
                   Biostatistics &amp; Trial Modeling
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onSelectView('umap')}
-                  className="hover:text-sky-300 transition text-left text-cyan-300"
-                >
-                  Single-Cell UMAP Atlas
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -282,12 +293,13 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
                 </div>
               </div>
 
-              <button
-                onClick={() => onSelectView('contact')}
-                className="w-full py-2.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-[#0b2447] text-xs font-bold transition shadow-sm"
+              <a
+                href={getViewPath('contact')}
+                onClick={(e) => handleViewLinkClick(e, 'contact', onSelectView)}
+                className="block w-full py-2.5 text-center rounded-lg bg-sky-500 hover:bg-sky-400 text-[#0b2447] text-xs font-bold transition shadow-sm"
               >
                 Contact Research Desk
-              </button>
+              </a>
             </div>
           </div>
         </div>
