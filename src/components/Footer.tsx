@@ -295,7 +295,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectView, onOpenBrandKit, on
         {/* Bottom bar */}
         <div className="pt-8 border-t border-blue-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            &copy; 2027 M &amp; M BioATLAS. All rights reserved.
+            &copy; {new Date().getFullYear()} M &amp; M BioATLAS. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a
