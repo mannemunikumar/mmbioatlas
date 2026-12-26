@@ -117,6 +117,16 @@ export const Overview: React.FC<OverviewProps> = ({
                 <Download className="w-4 h-4" />
                 <span>Download Brochure</span>
               </a>
+              <a
+                id="hero-open-mq-atlas"
+                href="https://mq-atlas.mmbioatlas.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-blue-50/70 text-[#0b3b70] border border-blue-200 hover:border-[#0b3b70]/40 font-semibold text-sm transition shadow-xs active:scale-95"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Open MQ-ATLAS</span>
+              </a>
             </div>
           </div>
 
